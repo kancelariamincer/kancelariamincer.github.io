@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Bezpieczeństwo: przeglądarka wykona wyłącznie pliki z tej strony; obrazy mapy tylko z OpenStreetMap -->
   <!-- ===== SEO / AI (moduł indeksowania) ===== -->
-  <!-- WERSJA ROBOCZA: w dniu przełączenia domeny zostanie zmieniona na "index, follow" -->
-  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://www.adwokat-mincer.com/">
   <link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/">
   <link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/">
@@ -32,9 +30,9 @@
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="blog/">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
-  <link rel="stylesheet" href="css/style.css?v=71">
+  <link rel="stylesheet" href="css/style.css?v=72">
   <!-- włącza animacje wejścia zanim strona się narysuje -->
-  <script src="js/start.js?v=71"></script>
+  <script src="js/start.js?v=72"></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -599,8 +597,8 @@
         <span class="linia">NIP: 5492385361</span>
       </p>
 
-      <h3 class="formularz__tytul linia">Skontaktuj się z&nbsp;Kancelarią</h3>
-      <form class="formularz" id="formularz" action="#" method="post">
+      <h3 class="formularz__tytul linia" hidden>Skontaktuj się z&nbsp;Kancelarią</h3>
+      <form class="formularz" id="formularz" action="#" method="post" hidden>
         <label class="ukryte" for="f-imie">Imię i nazwisko</label>
         <input class="pole pole--pelne linia" id="f-imie" name="imie" type="text" placeholder="Imię i nazwisko" autocomplete="name" required>
 
@@ -695,8 +693,8 @@
     </div>
   </section>
 
-  <script src="js/zgody.js?v=71"></script>
+  <script src="js/zgody.js?v=72"></script>
   <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-  <script src="js/main.js?v=71"></script>
+  <script src="js/main.js?v=72"></script>
 </body>
 </html>

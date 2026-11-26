@@ -1,4 +1,4 @@
-/* wersja 71 */
+/* wersja 72 */
 /* =========================================================
    Kancelaria Adwokacka – adw. Agnieszka Mincer-Madejska
    Układ odwzorowany z projektu Figma (MacBook Pro 16": 1728 × 1117 px).
@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=71") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=71") 1x, url("../img/kursor-paragraf-60.png?v=71") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=71") 1x, url("../img/kursor-paragraf-60.png?v=71") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=72") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=72") 1x, url("../img/kursor-paragraf-60.png?v=72") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=72") 1x, url("../img/kursor-paragraf-60.png?v=72") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2582,3 +2582,8 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .formularz__status[data-rodzaj="ok"] { color: var(--braz); }
 .formularz__status[data-rodzaj="blad"] { color: #8a2b1d; }
 .formularz .przycisk:disabled { opacity: .6; cursor: wait; }
+
+/* =====================================================================
+   v72 – start strony: formularz tymczasowo ukryty (do podłączenia Formspree)
+   ===================================================================== */
+.formularz[hidden], .formularz__tytul[hidden] { display: none !important; }
