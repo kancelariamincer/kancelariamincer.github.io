@@ -1,4 +1,4 @@
-/* wersja 44 */
+/* wersja 71 */
 /* =========================================================
    Kancelaria Adwokacka – skrypty strony
    1. Dane kontaktowe i gradient przy przewijaniu
@@ -878,16 +878,52 @@
   }
 
   /* =========================================================
-     7. Formularz (do czasu podłączenia usługi wysyłki)
+     7. Formularz – wysyłka przez Formspree
+     Po założeniu konta wpisz identyfikator formularza (część adresu po /f/),
+     np. "xabcdefg" z https://formspree.io/f/xabcdefg
      ========================================================= */
+  const ID_FORMSPREE = "";
   const formularz = document.getElementById("formularz");
-  if (formularz && formularz.getAttribute("action") === "#") {
-    formularz.addEventListener("submit", function (e) {
+  if (formularz) {
+    const status = formularz.querySelector(".formularz__status");
+    const przycisk = formularz.querySelector('button[type="submit"]');
+    const en = root.lang === "en";
+    const T = en ? {
+      nieaktywny: "The form is not active yet. Please write to kancelaria@adwokat-mincer.com.",
+      wysylanie: "Sending…",
+      ok: "Thank you – your message has been sent. We will reply as soon as possible.",
+      blad: "The message could not be sent. Please try again or write to kancelaria@adwokat-mincer.com.",
+    } : {
+      nieaktywny: "Formularz nie jest jeszcze aktywny. Napisz na kancelaria@adwokat-mincer.com.",
+      wysylanie: "Wysyłanie…",
+      ok: "Dziękujemy – wiadomość została wysłana. Odpowiemy najszybciej, jak to możliwe.",
+      blad: "Nie udało się wysłać wiadomości. Spróbuj ponownie albo napisz na kancelaria@adwokat-mincer.com.",
+    };
+    const ustawStatus = (tekst, rodzaj) => {
+      status.textContent = tekst;
+      status.dataset.rodzaj = rodzaj || "";
+    };
+    formularz.addEventListener("submit", async (e) => {
       e.preventDefault();
-      formularz.querySelector(".formularz__status").textContent =
-        root.lang === "en"
-          ? "The form is not active yet. Please write to kancelaria@adwokat-mincer.com."
-          : "Formularz nie jest jeszcze aktywny. Napisz na kancelaria@adwokat-mincer.com.";
+      if (!ID_FORMSPREE) { ustawStatus(T.nieaktywny, "blad"); return; }
+      const dane = new FormData(formularz);
+      if (dane.get("_gotcha")) { formularz.reset(); ustawStatus(T.ok, "ok"); return; }   // bot – udajemy sukces
+      dane.append("_subject", (en ? "Website message: " : "Wiadomość ze strony: ") + (dane.get("temat") || dane.get("imie") || ""));
+      dane.append("_language", en ? "EN" : "PL");
+      przycisk.disabled = true;
+      ustawStatus(T.wysylanie, "");
+      try {
+        const odp = await fetch("https://formspree.io/f/" + encodeURIComponent(ID_FORMSPREE), {
+          method: "POST", body: dane, headers: { Accept: "application/json" },
+        });
+        if (!odp.ok) throw new Error(String(odp.status));
+        formularz.reset();
+        ustawStatus(T.ok, "ok");
+      } catch (err) {
+        ustawStatus(T.blad, "blad");
+      } finally {
+        przycisk.disabled = false;
+      }
     });
   }
 })();

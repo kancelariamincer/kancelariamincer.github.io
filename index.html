@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kancelaria Adwokacka – Adwokat Agnieszka Mincer-Madejska, Kraków</title>
   <meta name="description" content="Kancelaria Adwokacka adwokat Agnieszki Mincer-Madejskiej w Krakowie. Prawo cywilne, rodzinne, spadkowe, karne, prawo pracy, prawo rzeczowe, szkody osobowe, obsługa przedsiębiorców, odzyskiwanie długów.">
@@ -32,9 +32,9 @@
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="blog/">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
-  <link rel="stylesheet" href="css/style.css?v=69">
+  <link rel="stylesheet" href="css/style.css?v=71">
   <!-- włącza animacje wejścia zanim strona się narysuje -->
-  <script src="js/start.js?v=69"></script>
+  <script src="js/start.js?v=71"></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -617,6 +617,7 @@
         <label class="ukryte" for="f-wiadomosc">Wiadomość</label>
         <textarea class="pole pole--pelne pole--wiadomosc linia" id="f-wiadomosc" name="wiadomosc" placeholder="Tutaj wpisz swoją wiadomość" required></textarea>
 
+        <input class="formularz__pulapka" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="formularz__status" role="status" aria-live="polite"></p>
         <button class="przycisk linia" type="submit">Wyślij</button>
         <div class="formularz__rodo linia">
@@ -694,8 +695,8 @@
     </div>
   </section>
 
-  <script src="js/zgody.js?v=69"></script>
+  <script src="js/zgody.js?v=71"></script>
   <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-  <script src="js/main.js?v=69"></script>
+  <script src="js/main.js?v=71"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   "use strict";
 
   // >>> Identyfikator Google Analytics 4 (np. "G-AB12CD34EF"). Pusty = analityka wyłączona.
-  const ID_ANALITYKI = "";
+  const ID_ANALITYKI = "G-T3VJREVXH1";   // Google Analytics 4 – usługa 341162030
   const KLUCZ = "kancelaria-zgody";
   const WERSJA = 1;                    // zmiana zakresu zgód → podnieść, baner pokaże się ponownie
   const WAZNOSC_DNI = 365;             // po roku pytamy ponownie

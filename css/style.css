@@ -1,4 +1,4 @@
-/* wersja 69 */
+/* wersja 71 */
 /* =========================================================
    Kancelaria Adwokacka – adw. Agnieszka Mincer-Madejska
    Układ odwzorowany z projektu Figma (MacBook Pro 16": 1728 × 1117 px).
@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=69") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=69") 1x, url("../img/kursor-paragraf-60.png?v=69") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=69") 1x, url("../img/kursor-paragraf-60.png?v=69") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=71") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=71") 1x, url("../img/kursor-paragraf-60.png?v=71") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=71") 1x, url("../img/kursor-paragraf-60.png?v=71") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2574,3 +2574,11 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .omnie__zdjecie.zdjecie--wejscie {
   animation: zdjecie-krycie .3s ease-out both, zdjecie-szerokosc-srodek 1.2s cubic-bezier(0.16, 1, 0.3, 1) .05s both;
 }
+
+/* =====================================================================
+   v71 – formularz: pułapka na boty (niewidoczna) i kolory komunikatów
+   ===================================================================== */
+.formularz__pulapka { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.formularz__status[data-rodzaj="ok"] { color: var(--braz); }
+.formularz__status[data-rodzaj="blad"] { color: #8a2b1d; }
+.formularz .przycisk:disabled { opacity: .6; cursor: wait; }
