@@ -41,6 +41,8 @@
   let zaladowano = false;
   function wlaczAnalityke() {
     if (!ID_ANALITYKI || zaladowano) return;
+    // tylko strona publiczna – podgląd i testy lokalne nie psują statystyk
+    if (!/(^|\.)adwokat-mincer\.com$/.test(location.hostname) || /^podglad\./.test(location.hostname)) return;
     zaladowano = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
