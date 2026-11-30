@@ -208,8 +208,11 @@
       for (const q of r.getClientRects()) prawa = Math.max(prawa, q.right);
     });
     const zr = z.getBoundingClientRect();
-    if (zr.left - prawa >= 50) return;
-    const lewa = prawa + 50, w = Math.max(80, zr.right - lewa), h = zr.height * (w / zr.width);
+    // iPad poziomo (do 1400 px): prawa krawędź zdjęcia wychodzi w połowę prawego marginesu strony
+    const ipad = window.innerWidth <= 1400;
+    const prawaZdj = ipad ? zr.right + (document.documentElement.clientWidth - zr.right) / 2 : zr.right;
+    if (zr.left - prawa >= 50 && !ipad) return;
+    const lewa = Math.max(zr.left, prawa + 50), w = Math.max(80, prawaZdj - lewa), h = Math.min(zr.height, zr.height * (w / zr.width));
     const top = parseFloat(getComputedStyle(z).top) + (zr.height - h) / 2;
     Object.assign(z.style, { left: lewa + "px", width: w + "px", height: h + "px", top: top + "px" });
     if (podpis) { podpis.style.width = (lewa - 40) + "px"; podpis.style.top = (top + h - 16) + "px"; }

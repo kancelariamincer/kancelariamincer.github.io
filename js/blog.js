@@ -759,8 +759,8 @@
     const vh = window.innerHeight, g = stopkaBlog.getBoundingClientRect().top;
     const dol = vh - parseFloat(getComputedStyle(kontaktBlog).bottom);   // dolna krawędź danych
     const k = Math.min(1, Math.max(0, (g - dol) / 200));   // gaśnie, zanim stopka wejdzie pod dane
-    kontaktBlog.style.opacity = k.toFixed(3);
-    if (gradientBlog) gradientBlog.style.opacity = k.toFixed(3);
+    kontaktBlog.style.setProperty("--krycie-stopki", k.toFixed(3));
+    if (gradientBlog) gradientBlog.style.setProperty("--krycie-stopki", k.toFixed(3));
   }
   window.addEventListener("scroll", () => requestAnimationFrame(aktualizujKontaktListy), { passive: true });
   window.addEventListener("resize", aktualizujKontaktListy);

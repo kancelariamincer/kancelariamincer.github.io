@@ -1,4 +1,4 @@
-/* wersja 73 */
+
 /* =========================================================
    Kancelaria Adwokacka – adw. Agnieszka Mincer-Madejska
    Układ odwzorowany z projektu Figma (MacBook Pro 16": 1728 × 1117 px).
@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=73") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=73") 1x, url("../img/kursor-paragraf-60.png?v=73") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=73") 1x, url("../img/kursor-paragraf-60.png?v=73") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=76") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2587,3 +2587,64 @@ html.anim .omnie__zdjecie.linia.widoczna {
    v72 – start strony: formularz tymczasowo ukryty (do podłączenia Formspree)
    ===================================================================== */
 .formularz[hidden], .formularz__tytul[hidden] { display: none !important; }
+
+/* =====================================================================
+   v75
+   ===================================================================== */
+/* telefon: pasek przy powrocie na samą górę zjeżdża płynnie w górę jak na komputerze
+   (kopia paska bez rozmycia tła – Safari na iPhonie gubi animowany element z backdrop-filter –
+   i z łagodnym startem, żeby przy niskim pasku ruch był widoczny) */
+@media (max-width: 1099px) {
+  .naglowek.naglowek--odjazd {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(238, 231, 220, 0.94);
+    will-change: transform;
+    animation-duration: .8s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* iPad / mniejsze okna: tel. i e-mail pod adresami biur z tym samym odstępem co na komputerze
+   (wysokość wiersza ma dolną granicę 22 px, więc liczymy od niej, a nie od skalowanej siatki) */
+.info--3 { top: calc(158 * var(--u) + 54 * var(--f) + 3 * max(22px, calc(28 * var(--f))) + max(12px, calc(14 * var(--f)))); }
+
+/* iPad: flagi pod opisem z takim samym odstępem jak na komputerze */
+.jezyki { top: calc(var(--srodek) + 119 * var(--f) + 3 * max(22px, calc(28 * var(--f))) + 15px); }
+
+/* kremowy gradient pod menu na stronie głównej – 50 px dłuższy */
+.tlo--gradient-header { height: calc(610 * var(--u)); }
+
+/* blog (lista): dane kontaktowe gasną przed stopką przez zmienną – dzięki temu przy otwieraniu wpisu
+   reguła "krycie 0" działa i tekst płynnie gaśnie, jadąc w prawo (wcześniej znikał nagle) */
+.kontakt--blog { opacity: var(--krycie-stopki, 1); }
+.blog .gradient-kontakt { opacity: var(--krycie-stopki, 1); }
+@media (min-width: 1100px) {
+  .blog:has(.blog-uklad.wpis-otwarty) .kontakt--blog,
+  .blog:has(.blog-uklad.wpis-otwarty) .gradient-kontakt { opacity: 0; }
+}
+
+/* telefon: obwódki przycisków menu (pionowa lista) stykają się krawędziami – linie sąsiednich
+   przycisków nachodzą na siebie, a mniejsze zaokrąglenie sprawia, że się nie przecinają */
+@media (max-width: 1099px) {
+  .naglowek:not(.naglowek--pasek) .menu a::before { inset: -0.84px -6px; border-radius: 4px; }
+}
+
+
+/* =====================================================================
+   v76
+   ===================================================================== */
+/* O mnie: bez trzeciego akapitu – ikony Instagram / LinkedIn pod drugim akapitem
+   (ten sam odstęp co między akapitami; wysokość wiersza ma dolną granicę 22 px) */
+.tekst--omnie-2 { top: calc(197 * var(--u) + 54 * var(--f) + 4 * max(22px, calc(28 * var(--f))) + max(18px, calc(28 * var(--f)))); }
+.omnie__social { top: calc(197 * var(--u) + 54 * var(--f) + 8 * max(22px, calc(28 * var(--f))) + 2 * max(18px, calc(28 * var(--f)))); }
+
+/* pliki cookies (iPad i mniejsze okna komputera): okienko nie węższe niż na komputerze w proporcji do tekstu;
+   "Polityka prywatności" nigdy nie łamie się na dwa wiersze */
+@media (min-width: 1100px) {
+  .zgody {
+    width: max(calc(536 * var(--u)), 500px);
+    padding: max(22px, calc(28 * var(--u))) max(26px, calc(32 * var(--u))) max(24px, calc(30 * var(--u)));
+  }
+}
+.zgody__tekst a { white-space: nowrap; }
+/* wersja 76 */
