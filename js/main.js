@@ -66,7 +66,7 @@
     [document.querySelector(".naglowek"), document.getElementById("kancelaria")],
     [...document.querySelectorAll(".naglowek .linia, #kancelaria .linia"), document.querySelector(".kontakt__wnetrze")]
   );
-  document.querySelectorAll(".sekcja--omnie, .sekcja--uslugi, .sekcja--kontakt, .stopka").forEach((el) =>
+  document.querySelectorAll(".sekcja--omnie, .sekcja--uslugi, .sekcja--kontakt, .sekcja--faq, .stopka").forEach((el) =>
     dodajGrupe([el], [...el.querySelectorAll(".linia")])
   );
   root.style.setProperty("--czas-linii", CZAS_LINII + "ms");
@@ -972,4 +972,15 @@
   window.addEventListener("resize", przelicz);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(przelicz);
   new MutationObserver(przelicz).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+
+/* ===== FAQ: kliknięcie w pytanie rozwija / zwija odpowiedź ===== */
+(function () {
+  document.querySelectorAll(".faq__przycisk").forEach((b) => {
+    b.addEventListener("click", () => {
+      const otw = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(otw));
+      document.getElementById(b.getAttribute("aria-controls")).classList.toggle("otwarte", otw);
+    });
+  });
 })();

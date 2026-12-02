@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=77") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=77") 1x, url("../img/kursor-paragraf-60.png?v=77") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=77") 1x, url("../img/kursor-paragraf-60.png?v=77") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=79") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=79") 1x, url("../img/kursor-paragraf-60.png?v=79") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=79") 1x, url("../img/kursor-paragraf-60.png?v=79") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2671,4 +2671,67 @@ html.anim .omnie__zdjecie.linia.widoczna {
             mask-image: linear-gradient(to right, #000 calc(100% - 50px), transparent 100%);
   }
 }
-/* wersja 77 */
+
+
+/* =====================================================================
+   v78 – bez formularza: mapa na całą szerokość treści, dane biura obok godzin, sekcja FAQ,
+   teksty o 5% jaśniejsze (5% mniej czerni)
+   ===================================================================== */
+:root { --tekst: #26231F; }                 /* było #1B1713 – 95% dawnej czerni */
+.wpis, .wpis__lead, .mapa .podpis-biura, .blog-kontakt { color: #0D0D0D; }
+
+/* strona 3: mapa od 179 do 1549 px (cała szerokość treści) */
+.mapa { width: calc(1370 * var(--u)); height: calc(420 * var(--u)); }
+/* "Członek Izby… / Tytuł zawodowy… / NIP" w trzeciej kolumnie, na wysokości "Czynne" –
+   ten sam odstęp kolumn co adresy → godziny (179 → 596 → 1013 px) */
+.dane-biura { --x: 1013; top: calc(158 * var(--u) + 54 * var(--f)); }
+@media (max-width: 1099px) { .mapa { width: 100%; height: 320px; } }
+
+/* FAQ – dwie kolumny po 5 pytań, odpowiedź pod pytaniem */
+.sekcja--faq {
+  height: auto;
+  margin-top: calc(-170 * var(--u));           /* bliżej mapy: tytuł FAQ ok. 140 px pod mapą */
+  padding: calc(60 * var(--u)) calc(179 * var(--u)) calc(158 * var(--u));
+}
+.sekcja--faq > * { position: static; }
+.naglowek-sekcji--faq { display: block; margin-bottom: max(32px, calc(54 * var(--f))); }
+.faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(139 * var(--u)); align-items: start; }
+.faq__kolumna { display: flex; flex-direction: column; gap: max(14px, calc(20 * var(--f))); }
+.faq__pytanie {
+  font-family: var(--bezszeryf); font-weight: 600;
+  font-size: max(15px, calc(18 * var(--f))); line-height: max(22px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+}
+.faq__odpowiedz {
+  font-family: var(--bezszeryf); font-weight: 400;
+  font-size: max(14px, calc(18 * var(--f))); line-height: max(22px, calc(28 * var(--f)));
+  letter-spacing: -0.007em;
+}
+@media (max-width: 1099px) {
+  .sekcja--faq { padding: 48px 20px 56px; }
+  .naglowek-sekcji--faq { margin-bottom: 24px; }
+  .faq { grid-template-columns: 1fr; row-gap: 28px; }
+  .faq__kolumna { gap: 28px; }
+}
+/* FAQ: odpowiedź rozwija się po kliknięciu w pytanie (tekst stale w kodzie strony – dla wyszukiwarek) */
+.faq__przycisk {
+  all: unset; box-sizing: border-box; display: flex; gap: 14px; align-items: baseline;
+  width: 100%; cursor: pointer;
+}
+.faq__przycisk::after {
+  content: "+"; margin-left: auto; flex: none;
+  font-weight: 300; font-size: 1.25em; line-height: 1;
+  transition: transform .45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq__przycisk[aria-expanded="true"]::after { transform: rotate(45deg); }
+.faq__przycisk:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.faq__pas {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq__pas.otwarte { grid-template-rows: 1fr; }
+.faq__wnetrze { overflow: hidden; min-height: 0; }
+.faq__odpowiedz { padding-top: max(6px, calc(8 * var(--f))); opacity: 0; transition: opacity .4s ease; }
+.faq__pas.otwarte .faq__odpowiedz { opacity: 1; transition: opacity .5s ease .1s; }
+@media (max-width: 1099px) { .sekcja--faq { margin-top: 0; padding-top: 32px; } .faq__kolumna { gap: 16px; } .faq { row-gap: 16px; } }
+/* wersja 79 */
