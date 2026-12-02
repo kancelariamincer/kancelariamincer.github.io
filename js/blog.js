@@ -708,6 +708,9 @@
       if (pary.some(([a, b]) => !a || !b || sygnatura(a) !== sygnatura(b))) throw new Error("inna struktura");
       const wpis = otwarty, nowyWpis = wpis ? doc.getElementById(wpis.id) : null;
       if (wpis && !nowyWpis) throw new Error("brak wpisu");
+      // adres zmieniamy PRZED podmianą atrybutów: względne ścieżki (logo, linki) Safari rozwiązuje
+      // od razu względem bieżącego adresu – inaczej po powrocie na PL szukałby obrazków w /en/img/
+      history.pushState({ jezyk: doc.documentElement.lang }, "", url);
       // teksty: zamiana z animacją; atrybuty (linki, opisy, dane wyszukiwarki) – od razu
       pary.forEach(([a, b]) => {
         const ta = [...a.querySelectorAll(TEKSTY)], tb = [...b.querySelectorAll(TEKSTY)];
@@ -741,7 +744,6 @@
       document.body.className = doc.body.className;
       ["indeks", "tytulBloga", "sufiks"].forEach((k) => { if (doc.body.dataset[k] !== undefined) document.body.dataset[k] = doc.body.dataset[k]; });
       document.title = doc.title;
-      history.pushState({ jezyk: doc.documentElement.lang }, "", url);
       tagAktywny = null; pole.value = ""; strona = 1;
       tagi.forEach((t) => t.setAttribute("aria-pressed", "false"));
       setTimeout(() => {

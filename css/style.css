@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=80") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=80") 1x, url("../img/kursor-paragraf-60.png?v=80") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=80") 1x, url("../img/kursor-paragraf-60.png?v=80") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=81") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=81") 1x, url("../img/kursor-paragraf-60.png?v=81") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=81") 1x, url("../img/kursor-paragraf-60.png?v=81") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2745,7 +2745,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (max-width: 1099px) {
   /* dolna belka z kontaktem: PL / ENG klikalne (godziny leżały nad nimi i przechwytywały kliknięcia) */
   .kontakt__godziny { pointer-events: none; }
-  .kontakt__jezyk { position: relative; z-index: 2; }
+  .kontakt__jezyk { z-index: 2; }            /* położenie bez zmian (absolutne w prawym górnym rogu belki) */
 
   /* powrót na samą górę: jak na komputerze – pasek odjeżdża w górę, a logotypy rosną z 60%
      i wychodzą z przezroczystości, przyciski menu wychodzą z przezroczystości */
@@ -2762,4 +2762,19 @@ html.anim .omnie__zdjecie.linia.widoczna {
       url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
   }
 }
-/* wersja 80 */
+/* v81 – telefon: strona kontaktu z mapą – ta sama kremowa warstwa na zdjęciu co na stronie głównej
+   (45% → 30% krycia), tu na całej wysokości sekcji, żeby teksty były czytelniejsze */
+@media (max-width: 1099px) {
+  .sekcja--kontakt {
+    background:
+      linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,0) 110px, rgba(238,231,220,0) calc(100% - 160px), var(--tlo) 100%),
+      linear-gradient(to bottom, rgba(238,231,220,.45) 0, rgba(238,231,220,.3) 100%),
+      url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+}
+/* telefon: dolna belka – górny margines (do górnej krawędzi liter) równy lewemu (20 px) */
+@media (max-width: 1099px) {
+  .kontakt, .blog-kontakt { padding-top: 17.5px; }
+  .kontakt__jezyk { top: 17.5px; }
+}
+/* wersja 81 */
