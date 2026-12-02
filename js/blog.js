@@ -671,6 +671,14 @@
   function zamienTekst(el, nowyHTML) {
     if (el.innerHTML === nowyHTML) return;
     if (malyRuch.matches) { el.innerHTML = nowyHTML; return; }
+    // element w linii (np. linijki opisu na telefonie, które płyną jak zwykły akapit) i tagi
+    // (zmieniają szerokość i przeskakują między wierszami): nakładka ze starym tekstem nie ma tu
+    // stałego miejsca – całość gaśnie i zapala się w miejscu
+    if (getComputedStyle(el).display.startsWith("inline") || el.matches(".blog-tagi button")) {
+      const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+      a.onfinish = () => { el.innerHTML = nowyHTML; a.cancel(); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 }); };
+      return;
+    }
     const stary = document.createElement("span");
     stary.setAttribute("aria-hidden", "true");
     stary.className = "zj-stary";

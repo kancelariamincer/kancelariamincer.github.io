@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=79") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=79") 1x, url("../img/kursor-paragraf-60.png?v=79") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=79") 1x, url("../img/kursor-paragraf-60.png?v=79") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=80") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=80") 1x, url("../img/kursor-paragraf-60.png?v=80") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=80") 1x, url("../img/kursor-paragraf-60.png?v=80") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2734,4 +2734,32 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .faq__odpowiedz { padding-top: max(6px, calc(8 * var(--f))); opacity: 0; transition: opacity .4s ease; }
 .faq__pas.otwarte .faq__odpowiedz { opacity: 1; transition: opacity .5s ease .1s; }
 @media (max-width: 1099px) { .sekcja--faq { margin-top: 0; padding-top: 32px; } .faq__kolumna { gap: 16px; } .faq { row-gap: 16px; } }
-/* wersja 79 */
+
+/* =====================================================================
+   v80
+   ===================================================================== */
+/* zmiana języka na blogu (telefon): element tymczasowo "względny" nie może przesuwać się o top/left
+   z układu komputerowego (na telefonie są ignorowane, bo element jest statyczny) */
+.zj-wzgledny { top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+
+@media (max-width: 1099px) {
+  /* dolna belka z kontaktem: PL / ENG klikalne (godziny leżały nad nimi i przechwytywały kliknięcia) */
+  .kontakt__godziny { pointer-events: none; }
+  .kontakt__jezyk { position: relative; z-index: 2; }
+
+  /* powrót na samą górę: jak na komputerze – pasek odjeżdża w górę, a logotypy rosną z 60%
+     i wychodzą z przezroczystości, przyciski menu wychodzą z przezroczystości */
+  .naglowek--wejscie .logo-kancelarii img,
+  .naglowek--wejscie .logo-adwokatura img { animation: logo-wejscie .5s cubic-bezier(0, 0, 0.2, 1) both; }
+  .naglowek--wejscie .menu a { animation: menu-wejscie-krycie .5s cubic-bezier(0, 0, 0.2, 1) both; }
+
+  /* strona główna: na zdjęciu z wieżą ta sama kremowa warstwa co na blogu
+     (u góry 45% → 30% krycia, zanika do 560 px) + łagodne przejście u dołu */
+  .sekcja--start {
+    background:
+      linear-gradient(to bottom, rgba(238,231,220,.45) 0, rgba(238,231,220,.3) 336px, rgba(238,231,220,0) 560px) top / 100% 560px no-repeat,
+      linear-gradient(to bottom, rgba(238,231,220,0) 0, rgba(238,231,220,0) 70%, var(--tlo) 100%),
+      url("../img/zdjecie-1-rynek.webp") center / cover no-repeat;
+  }
+}
+/* wersja 80 */
