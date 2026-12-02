@@ -930,3 +930,46 @@
     });
   }
 })();
+
+/* ===== wieża (TYMCZASOWO, do wymiany zdjęć): na ekranach 1100–1728 px przesuwa zdjęcie 1 w prawo,
+   tak żeby lewa krawędź wieży była co najmniej 50 px za najdalej wysuniętym tekstem strony 1 ===== */
+(function () {
+  const tlo = document.querySelector(".tlo--rynek");
+  if (!tlo) return;
+  const OBRAZ_W = 1469, OBRAZ_H = 979;
+  // lewa krawędź wieży w pikselach obrazu, co 20 px wysokości (0–700); niżej podstawa ~640
+  const PROFIL = [779, 777, 773, 773, 763, 763, 763, 752, 743, 743, 733, 733, 733, 733, 711, 700, 690, 690, 690, 693, 687, 666, 662, 650, 650, 650, 657, 660, 645, 645, 636, 631, 631, 631, 640, 641];
+  const wiezaX = (yObraz) => {
+    const i = Math.max(0, Math.min(PROFIL.length - 1, Math.floor(yObraz / 20)));
+    return yObraz > 720 ? 631 : PROFIL[i];
+  };
+  function przelicz() {
+    const szer = document.documentElement.clientWidth;
+    tlo.classList.remove("tlo--przesuniete");
+    if (szer < 1100 || szer > 1728) return;
+    const tr = tlo.getBoundingClientRect();
+    const skala = tr.height / OBRAZ_H, szerObrazu = OBRAZ_W * skala;
+    const bazowa = (tr.width - szerObrazu) / 2;            // tak jak "center" przy dopasowaniu do wysokości
+    const odstep = 50;
+    let przes = 0;
+    document.querySelectorAll(".sekcja--start .tytul, .sekcja--start .podtytul, .sekcja--start .tekst--start .linia, .sekcja--start .jezyki").forEach((e) => {
+      const r = document.createRange(); r.selectNodeContents(e);
+      for (const q of r.getClientRects()) {
+        if (!q.width) continue;
+        for (const y of [q.top, (q.top + q.bottom) / 2, q.bottom]) {
+          const yObraz = (y - tr.top) / skala;
+          const wieza = bazowa + wiezaX(yObraz) * skala;
+          przes = Math.max(przes, q.right + odstep - wieza);
+        }
+      }
+    });
+    if (przes <= 0) return;
+    tlo.style.setProperty("--lewa-zdj", (bazowa + przes).toFixed(1) + "px");
+    tlo.classList.add("tlo--przesuniete");
+  }
+  przelicz();
+  window.addEventListener("load", () => { przelicz(); setTimeout(przelicz, 1600); });
+  window.addEventListener("resize", przelicz);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(przelicz);
+  new MutationObserver(przelicz).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();

@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=76") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=76") 1x, url("../img/kursor-paragraf-60.png?v=76") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=77") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=77") 1x, url("../img/kursor-paragraf-60.png?v=77") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=77") 1x, url("../img/kursor-paragraf-60.png?v=77") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2647,4 +2647,28 @@ html.anim .omnie__zdjecie.linia.widoczna {
   }
 }
 .zgody__tekst a { white-space: nowrap; }
-/* wersja 76 */
+
+
+/* =====================================================================
+   v77 – TYMCZASOWO (do wymiany zdjęć po Nowym Roku): na ekranach do 16" (1100–1728 px)
+   zdjęcie z wieżą przesunięte w prawo, żeby tekst nie nachodził na wieżę.
+   Pas po lewej wypełniony kolorem nieba pobranym z lewej krawędzi zdjęcia,
+   na pierwszych 50 px zdjęcia przejście tego koloru od 100% do 0%.
+   Przesunięcie liczy js/main.js (sekcja "wieża") – usunięcie: ta sekcja CSS + sekcja w JS.
+   ===================================================================== */
+@media (min-width: 1100px) and (max-width: 1728px) {
+  .tlo--rynek.tlo--przesuniete {
+    background-size: auto 100%;
+    background-position: var(--lewa-zdj) top;
+    transition: background-position .6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tlo--rynek.tlo--przesuniete::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: calc(var(--lewa-zdj) + 50px);
+    transition: width .6s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(to bottom, rgb(179,190,198) 0%, rgb(182,190,201) 10%, rgb(184,194,202) 20%, rgb(186,195,211) 30%, rgb(190,198,216) 40%, rgb(190,204,220) 50%, rgb(195,204,222) 60%, rgb(196,209,225) 70%, rgb(197,213,226) 80%, rgb(204,221,229) 90%, rgb(209,221,225) 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 50px), transparent 100%);
+            mask-image: linear-gradient(to right, #000 calc(100% - 50px), transparent 100%);
+  }
+}
+/* wersja 77 */
