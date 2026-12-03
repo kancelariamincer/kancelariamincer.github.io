@@ -208,10 +208,9 @@
       for (const q of r.getClientRects()) prawa = Math.max(prawa, q.right);
     });
     const zr = z.getBoundingClientRect();
-    // iPad poziomo (do 1400 px): prawa krawędź zdjęcia wychodzi w połowę prawego marginesu strony
-    const ipad = window.innerWidth <= 1400;
-    const prawaZdj = ipad ? zr.right + (document.documentElement.clientWidth - zr.right) / 2 : zr.right;
-    if (zr.left - prawa >= 50 && !ipad) return;
+    // prawa krawędź zdjęcia zawsze równo z prawą krawędzią skrajnie prawego kafla usług (1549 px na 1728)
+    const prawaZdj = zr.right;
+    if (zr.left - prawa >= 50) return;
     const lewa = Math.max(zr.left, prawa + 50), w = Math.max(80, prawaZdj - lewa), h = Math.min(zr.height, zr.height * (w / zr.width));
     const top = parseFloat(getComputedStyle(z).top) + (zr.height - h) / 2;
     Object.assign(z.style, { left: lewa + "px", width: w + "px", height: h + "px", top: top + "px" });
@@ -465,7 +464,7 @@
     root.classList.remove("opis-otwarty");
     aktualizujKontakt();
     const doUkrycia = opis;
-    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 500);
+    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
     otwarty = null;
   }
 
@@ -480,7 +479,11 @@
       kafel.classList.add("kafel--powiekszony");
     }
     const kol = i % 5, rzad = Math.floor(i / 5);
-    opis.style.setProperty("--opis-x", kol <= 2 ? 278 : -490);
+    // okienko (770 px, ok. 65–70 znaków w linijce) pojawia się w miejscu kafla: kolumny 1–3 – od lewej krawędzi kafla,
+    // 4–5 – do prawej krawędzi kafla (żeby nie wyszło poza siatkę)
+    // (na komputerze kliknięty kafel jest powiększony o 10 px z każdej strony – okienko trzyma się jego krawędzi)
+    const pow = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches ? 10 : 0;
+    opis.style.setProperty("--opis-x", kol <= 2 ? -pow : 258 + pow - 770);
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
     const tresc = opis.querySelector(".opis__tresc");
@@ -501,6 +504,8 @@
   function zanikOpisu(tresc) {
     const reszta = tresc.scrollHeight - tresc.clientHeight - tresc.scrollTop;
     tresc.style.setProperty("--zanik", Math.max(0, Math.min(20, reszta)).toFixed(1) + "px");
+    // górny zanik: rośnie do 20 px, gdy tekst przewinie się pod górną krawędź
+    tresc.style.setProperty("--zanik-gora", Math.max(0, Math.min(20, tresc.scrollTop)).toFixed(1) + "px");
   }
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
@@ -518,6 +523,7 @@
     });
     p.addEventListener("pointerleave", () => {
       clearTimeout(zegar);
+      kafel.classList.remove("kafel--kliknieto");
       // dopóki okienko usługi jest otwarte, kafel zostaje powiększony, a napis "Kliknij…" widoczny
       if (!kafel.classList.contains("kafel--otwarty")) kafel.classList.remove("kafel--powiekszony");
     });
@@ -526,6 +532,7 @@
   kafle.forEach((kafel, i) => {
     kafel.querySelector(".kafel__przycisk").addEventListener("click", (e) => {
       e.stopPropagation();
+      kafel.classList.add("kafel--kliknieto");        // napis "Kliknij, żeby przeczytać więcej" znika do zjechania kursorem
       if (otwarty && otwarty.kafel === kafel) zamknijOpis(); else otworzOpis(i);
     });
     kafel.querySelector(".opis").addEventListener("click", (e) => e.stopPropagation());
