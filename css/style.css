@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=81") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=81") 1x, url("../img/kursor-paragraf-60.png?v=81") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=81") 1x, url("../img/kursor-paragraf-60.png?v=81") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=83") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=83") 1x, url("../img/kursor-paragraf-60.png?v=83") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=83") 1x, url("../img/kursor-paragraf-60.png?v=83") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2777,4 +2777,18 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .kontakt, .blog-kontakt { padding-top: 17.5px; }
   .kontakt__jezyk { top: 17.5px; }
 }
-/* wersja 81 */
+/* v82 – kursor jak w iPadOS: elegancki czarny punkt (85% krycia), średnica jak wysokość dawnego znaku § (18 px),
+   z delikatną białą poświatą; nad tekstem kreska, nad linkami i przyciskami łapka – bez zmian */
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/kursor-punkt-30.png?v=83") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-punkt-30.png?v=83") 1x, url("../img/kursor-punkt-60.png?v=83") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-punkt-30.png?v=83") 1x, url("../img/kursor-punkt-60.png?v=83") 2x) 15 15, auto; }
+}
+/* v83 – kursor rysuje js/kursor.js (punkt 9 px, przygasanie nad przyciskami, "puls" przy kliknięciu);
+   systemowy kursor ukryty, w polach tekstowych zostaje kursor tekstowy */
+@media (hover: hover) and (pointer: fine) {
+  html.kursor-punkt, html.kursor-punkt * { cursor: none !important; }
+  html.kursor-punkt input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+  html.kursor-punkt textarea, html.kursor-punkt [contenteditable="true"] { cursor: text !important; }
+}
+/* wersja 83 */
