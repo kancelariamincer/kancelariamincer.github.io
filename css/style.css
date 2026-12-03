@@ -2809,4 +2809,7 @@ html.anim .omnie__zdjecie.linia.widoczna {
 .mapa .maplibregl-ctrl-attrib { font-size: 10px; }
 .mapa .maplibregl-ctrl-attrib a { color: #333; }
 .mapa.maplibregl-map::after { content: none; }   /* bez dawnej beżowej nakładki – mapa ma własne kolory */
-/* wersja 85 */
+/* telefon / iPad pionowo: mapa w zwykłym układzie musi być "pozycjonowana", inaczej płótno mapy
+   ustawiało się względem całej sekcji (przesunięte w lewo – obok widać było pustą białą mapę) */
+@media (max-width: 1099px) { .sekcja > .mapa { position: relative; } }
+/* wersja 86 */
