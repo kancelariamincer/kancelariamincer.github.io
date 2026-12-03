@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <script src="/js/podglad.js?v=83"></script>
-  <script src="/js/kursor.js?v=84"></script>
+  <script src="/js/podglad.js?v=85"></script>
+  <script src="/js/kursor.js?v=85"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Bezpieczeństwo: przeglądarka wykona wyłącznie pliki z tej strony; obrazy mapy tylko z OpenStreetMap -->
@@ -24,17 +24,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; worker-src 'self' blob:; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kancelaria Adwokacka – Adwokat Agnieszka Mincer-Madejska, Kraków</title>
   <meta name="description" content="Adwokat Kraków – prawo rodzinne i spadkowe. Prowadzenie spraw o rozwód, alimenty, podział majątku, stwierdzenie nabycia spadku i zachowek.">
   <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="blog/">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1.9.4">
-  <link rel="stylesheet" href="css/style.css?v=83">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=5.24.1">
+  <link rel="stylesheet" href="css/style.css?v=85">
   <!-- włącza animacje wejścia zanim strona się narysuje -->
-  <script src="js/start.js?v=83"></script>
+  <script src="js/start.js?v=85"></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -670,7 +670,7 @@
       </div>
 
       <div class="mapa linia" id="mapa" role="region" aria-label="Mapa Krakowa z biurami kancelarii">
-        <!-- Mapa interaktywna (Leaflet + OpenStreetMap). Bez JavaScriptu widać poniższe linki. -->
+        <!-- Mapa interaktywna (MapLibre + OpenFreeMap). Bez JavaScriptu widać poniższe linki. -->
         <div class="mapa__zastepstwo">
           <a class="adres" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20%C5%9Awi%C4%99tej%20Anny%209%2C%20Krak%C3%B3w" data-adres="ul. Świętej Anny 9, Kraków">ul. Świętej Anny 9 – pokaż na mapie</a>
           <a class="adres" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Urz%C4%99dnicza%2020%2C%20Krak%C3%B3w" data-adres="ul. Urzędnicza 20, Kraków">ul. Urzędnicza 20/8 – pokaż na mapie</a>
@@ -824,8 +824,8 @@
     </div>
   </section>
 
-  <script src="js/zgody.js?v=83"></script>
-  <script src="vendor/leaflet/leaflet.js?v=1.9.4"></script>
-  <script src="js/main.js?v=83"></script>
+  <script src="js/zgody.js?v=85"></script>
+  <script src="vendor/maplibre/maplibre-gl-csp.js?v=5.24.1"></script>
+  <script src="js/main.js?v=89"></script>
 </body>
 </html>

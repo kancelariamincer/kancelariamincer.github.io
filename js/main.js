@@ -590,7 +590,7 @@
 
   // elementy dodane przez skrypty (mapa Leaflet, podział na słowa/litery) – pomijamy
   const dynamiczny = (el) => !el.classList.contains("mapa") &&
-    [...el.classList].some((c) => c.startsWith("leaflet-") || c === "slowo" || c.startsWith("zj-"));
+    [...el.classList].some((c) => c.startsWith("leaflet-") || c.startsWith("maplibregl-") || c === "znacznik-biura" || c === "kursor-punkt-el" || c === "slowo" || c.startsWith("zj-"));
   const dzieci = (el) => [...el.children].filter((c) => !dynamiczny(c));
   const maWlasnyTekst = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 
@@ -823,7 +823,7 @@
   });
 
   /* =========================================================
-     6. Mapa (Leaflet + OpenStreetMap)
+     6. Mapa (MapLibre + kafelki wektorowe OpenFreeMap, własna kolorystyka)
      Przesuwanie jednym palcem, powiększanie rozsuwaniem dwóch palców.
      Kółko myszy nie powiększa mapy (żeby nie blokować przewijania
      strony) – na komputerze służą do tego przyciski +/– i dwuklik.
@@ -834,50 +834,97 @@
     { adres: "ul. Urzędnicza 20, Kraków", nazwa: "ul. Urzędnicza 20/8", wsp: [50.07000, 19.92130] },
   ];
   const elMapy = document.getElementById("mapa");
-  if (elMapy && window.L) {
+  if (elMapy && window.maplibregl) {
     elMapy.classList.add("mapa--aktywna");
-    const mapa = L.map(elMapy, {
-      scrollWheelZoom: false,
-      dragging: true,
-      touchZoom: true,
-      tap: true,
-      zoomSnap: 0.5,
-      attributionControl: true,
+    maplibregl.setWorkerUrl("/vendor/maplibre/maplibre-gl-csp-worker.js");
+    // Kolorystyka strony: tło białe, zabudowa w beżach/taupe, ulice ciemny brąz, zieleń – zielona
+    const K = {
+      tlo: "#ffffff", woda: "#dfe7ea", zielen: "#d3e4c2", las: "#c3d9ae",
+      budynek: "#dccdb7", budynekObrys: "#c8b79f", zabudowa: "#f4eee5",
+      // drogi: ciemny brąz rozjaśniony o 42% czerni (#47362a → #948a84, #6b513d → #a99a8e)
+      droga: "#948a84", drogaJasna: "#a99a8e", tor: "#b9a68c", napis: "#47362a", dzielnice: "#6b513d", halo: "#ffffff",
+    };
+    const szer = (baza) => ["interpolate", ["exponential", 1.6], ["zoom"], 12, baza * 0.35, 15, baza, 18, baza * 4];
+    const STYL = {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+      layers: [
+        { id: "tlo", type: "background", paint: { "background-color": K.tlo } },
+        { id: "zabudowa", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", ["get", "class"], ["literal", ["residential", "commercial", "retail", "industrial"]]],
+          paint: { "fill-color": K.zabudowa } },
+        { id: "zielen", type: "fill", source: "omt", "source-layer": "landcover",
+          filter: ["in", ["get", "class"], ["literal", ["grass", "wood", "farmland", "wetland"]]],
+          paint: { "fill-color": ["match", ["get", "class"], "wood", K.las, K.zielen] } },
+        { id: "parki", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": K.zielen } },
+        { id: "zielen-uzytki", type: "fill", source: "omt", "source-layer": "landuse",
+          filter: ["in", ["get", "class"], ["literal", ["cemetery", "pitch", "playground", "garden", "grass"]]],
+          paint: { "fill-color": K.zielen } },
+        { id: "woda", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": K.woda } },
+        { id: "rzeki", type: "line", source: "omt", "source-layer": "waterway", paint: { "line-color": K.woda, "line-width": 1.5 } },
+        { id: "budynki", type: "fill", source: "omt", "source-layer": "building", minzoom: 13,
+          paint: { "fill-color": K.budynek, "fill-outline-color": K.budynekObrys,
+                   "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0.6, 15, 1] } },
+        { id: "sciezki", type: "line", source: "omt", "source-layer": "transportation", minzoom: 15,
+          filter: ["in", ["get", "class"], ["literal", ["path", "track"]]],
+          paint: { "line-color": K.drogaJasna, "line-width": 0.6, "line-dasharray": [2, 2], "line-opacity": 0.7 } },
+        { id: "tory", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", ["get", "class"], ["literal", ["rail", "transit"]]],
+          paint: { "line-color": K.tor, "line-width": 1, "line-dasharray": [3, 2] } },
+        { id: "drogi-male", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", ["get", "class"], ["literal", ["minor", "service"]]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": K.droga, "line-width": szer(1.6), "line-opacity": 0.85 } },
+        { id: "drogi", type: "line", source: "omt", "source-layer": "transportation",
+          filter: ["in", ["get", "class"], ["literal", ["tertiary", "secondary", "primary", "trunk", "motorway"]]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": K.droga, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"],
+            12, ["match", ["get", "class"], ["primary", "trunk", "motorway"], 1.26, "secondary", 1.05, 0.84],
+            15, ["match", ["get", "class"], ["primary", "trunk", "motorway"], 3.6, "secondary", 3, 2.4],
+            18, ["match", ["get", "class"], ["primary", "trunk", "motorway"], 14.4, "secondary", 12, 9.6]] } },
+        { id: "nazwy-ulic", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15,
+          layout: { "symbol-placement": "line", "text-field": ["coalesce", ["get", "name:pl"], ["get", "name"]],
+                    "text-font": ["Noto Sans Regular"], "text-size": 11 },
+          paint: { "text-color": K.napis, "text-halo-color": K.halo, "text-halo-width": 1.6 } },
+        { id: "nazwy-miejsc", type: "symbol", source: "omt", "source-layer": "place",
+          filter: ["in", ["get", "class"], ["literal", ["suburb", "quarter", "neighbourhood"]]],
+          layout: { "text-field": ["coalesce", ["get", "name:pl"], ["get", "name"]], "text-font": ["Noto Sans Regular"],
+                    "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.08 },
+          paint: { "text-color": K.dzielnice, "text-halo-color": K.halo, "text-halo-width": 1.6 } },
+      ],
+    };
+    const mapa = new maplibregl.Map({
+      container: elMapy, style: STYL, attributionControl: false,
+      minZoom: 11, maxZoom: 19, scrollZoom: false, dragRotate: false, pitchWithRotate: false,
+      bounds: (() => { const lng = BIURA.map((b) => b.wsp[1]), lat = BIURA.map((b) => b.wsp[0]);
+        return [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]]; })(),
+      fitBoundsOptions: { padding: { top: 100, bottom: 40, left: 60, right: 60 } },
     });
-    mapa.attributionControl.setPrefix(false);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      minZoom: 11,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-    }).addTo(mapa);
+    mapa.touchZoomRotate.disableRotation();
+    mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    mapa.addControl(new maplibregl.AttributionControl({ compact: true,
+      customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-right");
 
-    // pinezka: kółko 20 px (wygląd w CSS: .pinezka)
-    const ikona = L.divIcon({
-      className: "pinezka",
-      html: "",
-      iconSize: [20, 20],
-      iconAnchor: [10, 10],
-    });
-    const granice = [];
     const znaczniki = {};
     BIURA.forEach((b) => {
-      const m = L.marker(b.wsp, { icon: ikona, title: b.nazwa, alt: b.nazwa, keyboard: true }).addTo(mapa);
-      // podpis z adresem nad pinezką (stały)
-      m.bindTooltip(b.nazwa, { permanent: true, direction: "top", offset: [0, -12], className: "podpis-biura" });
-      m.on("click", () => pokazWybor(b.adres));
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "znacznik-biura";
+      el.setAttribute("aria-label", b.nazwa);
+      el.innerHTML = '<span class="podpis-biura">' + b.nazwa + '</span><span class="pinezka"></span>';
+      el.addEventListener("click", (e) => { e.stopPropagation(); pokazWybor(b.adres); });
+      const m = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, 10] }).setLngLat([b.wsp[1], b.wsp[0]]).addTo(mapa);
       znaczniki[b.adres] = m;
-      granice.push(b.wsp);
     });
     pokazNaMapie = (adres) => {
       const m = znaczniki[adres];
       if (!m) return false;
       const r = elMapy.getBoundingClientRect();
       if (r.top < 0 || r.bottom > window.innerHeight) elMapy.scrollIntoView({ behavior: malyRuch.matches ? "auto" : "smooth", block: "center" });
-      mapa.flyTo(m.getLatLng(), 16, { duration: malyRuch.matches ? 0 : 1 });
+      mapa.flyTo({ center: m.getLngLat(), zoom: 16, duration: malyRuch.matches ? 0 : 1000 });
       return true;
     };
-    mapa.fitBounds(granice, { paddingTopLeft: [60, 100], paddingBottomRight: [60, 40] });   // miejsce na podpisy nad pinezkami
-    window.addEventListener("resize", () => mapa.invalidateSize());
   }
 
   /* =========================================================

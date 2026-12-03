@@ -11,6 +11,7 @@
   const KLUCZ = "kursor-pozycja";
 
   const zew = document.createElement("div"), wew = document.createElement("div");
+  zew.className = "kursor-punkt-el";
   zew.setAttribute("aria-hidden", "true");
   Object.assign(zew.style, { position: "fixed", left: "0", top: "0", width: "0", height: "0", zIndex: "2147483647",
     pointerEvents: "none", opacity: "0", transition: "opacity .2s ease", willChange: "transform" });

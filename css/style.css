@@ -2547,9 +2547,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
    ===================================================================== */
 /* kursor §: 120% pierwotnej wielkości (30 px), zamiast obrysu – biała poświata pod spodem */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-paragraf-30.png?v=83") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=83") 1x, url("../img/kursor-paragraf-60.png?v=83") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=83") 1x, url("../img/kursor-paragraf-60.png?v=83") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-paragraf-30.png?v=85") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-paragraf-30.png?v=85") 1x, url("../img/kursor-paragraf-60.png?v=85") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-paragraf-30.png?v=85") 1x, url("../img/kursor-paragraf-60.png?v=85") 2x) 15 15, auto; }
 }
 
 /* blog (lista): pod danymi kontaktowymi to samo rozmycie i półprzezroczyste tło co przy wpisie (miękka krawędź 50 px) */
@@ -2780,9 +2780,9 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* v82 – kursor jak w iPadOS: elegancki czarny punkt (85% krycia), średnica jak wysokość dawnego znaku § (18 px),
    z delikatną białą poświatą; nad tekstem kreska, nad linkami i przyciskami łapka – bez zmian */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("../img/kursor-punkt-30.png?v=83") 15 15, auto; }
-  html { cursor: -webkit-image-set(url("../img/kursor-punkt-30.png?v=83") 1x, url("../img/kursor-punkt-60.png?v=83") 2x) 15 15, auto; }
-  html { cursor: image-set(url("../img/kursor-punkt-30.png?v=83") 1x, url("../img/kursor-punkt-60.png?v=83") 2x) 15 15, auto; }
+  html { cursor: url("../img/kursor-punkt-30.png?v=85") 15 15, auto; }
+  html { cursor: -webkit-image-set(url("../img/kursor-punkt-30.png?v=85") 1x, url("../img/kursor-punkt-60.png?v=85") 2x) 15 15, auto; }
+  html { cursor: image-set(url("../img/kursor-punkt-30.png?v=85") 1x, url("../img/kursor-punkt-60.png?v=85") 2x) 15 15, auto; }
 }
 /* v83 – kursor rysuje js/kursor.js (punkt 9 px, przygasanie nad przyciskami, "puls" przy kliknięciu);
    systemowy kursor ukryty, w polach tekstowych zostaje kursor tekstowy */
@@ -2791,4 +2791,22 @@ html.anim .omnie__zdjecie.linia.widoczna {
   html.kursor-punkt input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
   html.kursor-punkt textarea, html.kursor-punkt [contenteditable="true"] { cursor: text !important; }
 }
-/* wersja 83 */
+/* v84 – mapa: MapLibre (kafelki wektorowe OpenFreeMap) we własnej kolorystyce – białe tło,
+   zabudowa w beżach, ulice ciemny brąz, zieleń zielona; znaczniki biur jak dotąd */
+.mapa.maplibregl-map { font-family: var(--bezszeryf); background: #fff; }
+.znacznik-biura {
+  all: unset; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer;
+}
+.znacznik-biura .pinezka { display: block; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: var(--braz); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.znacznik-biura .podpis-biura { position: relative; }
+.znacznik-biura .podpis-biura::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+  border: 6px solid transparent; border-bottom: 0; border-top-color: #fff;
+}
+.znacznik-biura:focus-visible .podpis-biura { outline: 2px solid var(--braz-ciemny); outline-offset: 2px; }
+.mapa .maplibregl-ctrl-group { border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.mapa .maplibregl-ctrl-group button { width: 32px; height: 32px; }
+.mapa .maplibregl-ctrl-attrib { font-size: 10px; }
+.mapa .maplibregl-ctrl-attrib a { color: #333; }
+.mapa.maplibregl-map::after { content: none; }   /* bez dawnej beżowej nakładki – mapa ma własne kolory */
+/* wersja 85 */
