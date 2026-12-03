@@ -24,8 +24,22 @@
   const ustaw = () => { zaplanowane = false; zew.style.transform = "translate3d(" + x + "px," + y + "px,0)"; };
   const przesun = (nx, ny) => { x = nx; y = ny; if (!zaplanowane) { zaplanowane = true; requestAnimationFrame(ustaw); } };
 
+  // punkt w "górnej warstwie" przeglądarki (popover) – dzięki temu jest nad okienkami <dialog>
+  // (np. wybór aplikacji map); po otwarciu okienka wynosimy go ponownie na sam wierzch
+  const wierzch = typeof zew.showPopover === "function";
+  if (wierzch) {
+    zew.setAttribute("popover", "manual");
+    Object.assign(zew.style, { inset: "0 auto auto 0", margin: "0", padding: "0", border: "0", background: "transparent", overflow: "visible" });
+  }
+  const naWierzch = () => {
+    if (!wierzch) return;
+    try { if (zew.matches(":popover-open")) zew.hidePopover(); zew.showPopover(); } catch (e) {}
+  };
   function start() {
     document.body.appendChild(zew);
+    naWierzch();
+    new MutationObserver((zm) => { if (zm.some((m) => m.target.tagName === "DIALOG" && m.target.open)) naWierzch(); })
+      .observe(document.body, { attributes: true, attributeFilter: ["open"], subtree: true });
     document.documentElement.classList.add("kursor-punkt");
     // po przejściu na inną stronę punkt od razu stoi tam, gdzie był (bez czekania na ruch myszy)
     try {

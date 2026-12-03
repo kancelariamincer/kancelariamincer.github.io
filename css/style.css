@@ -2849,4 +2849,14 @@ html.anim .omnie__zdjecie.linia.widoczna {
   .stopka__kolumna, .stopka__kolumna li { font-size: 15px; line-height: 24px; }
   .stopka__kolumna { max-width: none; }
 }
-/* wersja 87 */
+/* iPad pionowo / szerokości pośrednie (kafle 294 px): ikony i nazwy usług 2× większe niż na telefonie */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .ikona img { transform: scale(1.1); }
+  .kafel__nazwa { font-size: 25.5px; line-height: 1.15; }   /* 34 px − 1/4 */
+  .kafel__przycisk { gap: 44px; padding: 0 16px; }
+}
+/* iPad pionowo: pasek menu – odstęp góra i dół 20 px, jak górny margines dolnej belki z kontaktem */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .naglowek--pasek { padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
+}
+/* wersja 89 */
