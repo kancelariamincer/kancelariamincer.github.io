@@ -2812,4 +2812,41 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* telefon / iPad pionowo: mapa w zwykłym układzie musi być "pozycjonowana", inaczej płótno mapy
    ustawiało się względem całej sekcji (przesunięte w lewo – obok widać było pustą białą mapę) */
 @media (max-width: 1099px) { .sekcja > .mapa { position: relative; } }
-/* wersja 86 */
+
+/* =====================================================================
+   v87
+   ===================================================================== */
+/* iPad pionowo / szerokości pośrednie: FAQ w tej samej kolumnie 600 px co reszta strony */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .sekcja--faq { padding-left: calc((100% - 600px) / 2); padding-right: calc((100% - 600px) / 2); }
+}
+
+/* stopka: tytuł "Blog" jak nagłówki sekcji ("NASZE BIURA NA MAPIE KRAKOWA"),
+   tytuły wpisów jak opisy lokalizacji (Inter 18/28); układ w przepływie, kolumny siatki 179 / 596 / 1013 px */
+.stopka__tytul {
+  font-family: var(--szeryf); font-weight: 400; text-transform: uppercase;
+  font-size: calc(36 * var(--f)); line-height: normal;
+}
+.stopka__kolumna, .stopka__kolumna li { font-size: max(14px, calc(18 * var(--f))); line-height: max(22px, calc(28 * var(--f))); letter-spacing: -0.007em; }
+@media (min-width: 1100px) {
+  .stopka {
+    height: auto;
+    display: grid; grid-template-columns: repeat(3, calc(357 * var(--u))); column-gap: calc(60 * var(--u));
+    align-items: start;
+    padding: calc(40 * var(--u)) calc(179 * var(--u)) calc(48 * var(--u));
+  }
+  .stopka > * { position: static; }
+  .stopka__tytul { grid-column: 1 / -1; margin-bottom: calc(54 * var(--f)); }
+  .stopka__kolumna { width: auto; }
+  .stopka__kolumna li { min-height: 0; }
+  .stopka__kolumna li + li { margin-top: calc(20 * var(--f)); }
+  .stopka__polityka, .stopka__prawa { grid-column: 1 / -1; width: auto; justify-self: center; }
+  .stopka__polityka { margin-top: calc(64 * var(--f)); }
+  .stopka__prawa { margin-top: calc(16 * var(--f)); }
+}
+@media (max-width: 1099px) {
+  .stopka__tytul { font-size: clamp(18px, 4.6vw, 28px); line-height: 1.2; margin-bottom: 16px; }
+  .stopka__kolumna, .stopka__kolumna li { font-size: 15px; line-height: 24px; }
+  .stopka__kolumna { max-width: none; }
+}
+/* wersja 87 */
