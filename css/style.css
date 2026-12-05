@@ -2899,4 +2899,84 @@ html.anim .omnie__zdjecie.linia.widoczna {
 @media (max-width: 1099px) {
   .opis__tresc::before { font-size: clamp(18px, 4.6vw, 28px); line-height: 1.2; margin: 0 36px 14px 0; }
 }
-/* wersja 91 */
+/* =====================================================================
+   v95 – kafle usług ze zdjęciami (zanik w dół jak na kaflach bloga),
+   białe ikony na samym środku, nazwy usług na dole kafla
+   ===================================================================== */
+.kafel__przycisk[aria-controls="opis-cywilne"]      { --zdj: url("../img/uslugi/mediacje.webp"); }
+.kafel__przycisk[aria-controls="opis-spadkowe"]     { --zdj: url("../img/uslugi/spadkowe.webp"); }
+.kafel__przycisk[aria-controls="opis-szkody"]       { --zdj: url("../img/uslugi/szkody.webp"); }
+.kafel__przycisk[aria-controls="opis-przedsiebiorcy"] { --zdj: url("../img/uslugi/przedsiebiorcy.webp?v=2"); }
+.kafel__przycisk[aria-controls="opis-karne"]        { --zdj: url("../img/uslugi/karne.webp"); }
+.kafel__przycisk[aria-controls="opis-rodzinne"]     { --zdj: url("../img/uslugi/rodzinne.webp"); }
+.kafel__przycisk[aria-controls="opis-pracy"]        { --zdj: url("../img/uslugi/praca.webp"); }
+.kafel__przycisk[aria-controls="opis-rzeczowe"]     { --zdj: url("../img/uslugi/rzeczowe.webp"); }
+.kafel__przycisk[aria-controls="opis-dlugi"]        { --zdj: url("../img/uslugi/dlugi.webp"); }
+.kafle .kafel .kafel__przycisk,
+.kafle .kafel .kafel__przycisk:hover,
+.kafle .kafel .kafel__przycisk[aria-expanded="true"] {
+  background:
+    linear-gradient(to bottom, rgba(238,231,220,0) 18%, rgba(238,231,220,.78) 46%, rgb(238,231,220) 64%),
+    linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)),
+    var(--zdj) 50% calc(var(--wyzej, 0) * -0.3876cqw) / cover no-repeat;
+  background-origin: border-box;            /* zdjęcie także pod przezroczystą ramką – bez jasnych pasków na brzegach */
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  overflow: hidden;
+}
+.kafle .kafel__przycisk { display: block; padding: 0; }
+.kafle .kafel { container-type: inline-size; }
+/* zdjęcia przesunięte wyżej (w px przy kaflu 258 px; na mniejszych kaflach proporcjonalnie) */
+.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 260; }
+/* Prawo karne: zdjęcie powiększone o połowę */
+.kafle .kafel .kafel__przycisk[aria-controls="opis-karne"] { background-size: auto, auto, 170% auto; }
+.kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
+.kafel__przycisk[aria-controls="opis-spadkowe"] { --wyzej: 30; }
+.kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 70; }
+.kafel__przycisk[aria-controls="opis-dlugi"] { --wyzej: 40; }
+.kafel__przycisk[aria-controls="opis-pracy"] { --wyzej: 80; }
+/* ikona na samym środku kafla */
+.kafle .ikona {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  width: auto; height: auto;                 /* pudełko = ikona (szersza ikona nie wystaje w prawo) */
+  transform: translate(-50%, -50%) scale(.9);
+  filter: drop-shadow(0 1px 8px rgba(71, 54, 42, .5));
+}
+.kafle .kafel__przycisk:hover .ikona,
+.kafle .kafel__przycisk[aria-expanded="true"] .ikona { transform: translate(-50%, -50%) scale(1); }
+/* nazwa usługi na dole kafla (dłuższe nazwy łamią się w górę) */
+.kafle .kafel__nazwa {
+  position: absolute; top: auto; bottom: calc(26 * var(--u));
+  left: calc(28 * var(--u)); right: calc(28 * var(--u));
+  transform: none; white-space: normal; padding: 0;
+  display: block; width: auto;               /* dawne width:100% (telefon) przesuwało napis w prawo */
+}
+/* zachęta "Kliknij, żeby przeczytać więcej" – u góry kafla, w kolorze tekstu */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafle .kafel__przycisk::after { top: calc(22 * var(--u)); bottom: auto; color: var(--tekst); }
+}
+@media (max-width: 1099px) {
+  .kafle .kafel__nazwa { bottom: 12px; left: 8px; right: 8px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .kafle .kafel__nazwa { bottom: 20px; left: 16px; right: 16px; }
+}
+/* okienko usługi: tyle, ile wystaje ponad kafle u góry, tyle samo pod kaflami u dołu
+   (zawsze od górnej do dolnej krawędzi siatki kafli + wystawanie powiększonego kafla) */
+@media (min-width: 1100px) {
+  .opis, .opis--dol { height: calc(540 * var(--u)); max-height: none; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafel--powiekszony .opis, .kafel--powiekszony .opis--dol { height: calc(560 * var(--u)); }
+}
+/* telefon: zdjęcie pod stroną kontaktu mocniej przykryte kremową warstwą (70% → 60%) */
+@media (max-width: 1099px) {
+  .sekcja--kontakt {
+    background:
+      linear-gradient(to bottom, var(--tlo) 0, rgba(238,231,220,0) 110px, rgba(238,231,220,0) calc(100% - 160px), var(--tlo) 100%),
+      linear-gradient(to bottom, rgba(238,231,220,.7) 0, rgba(238,231,220,.6) 100%),
+      url("../img/zdjecie-3-dachy.webp") center / cover no-repeat;
+  }
+}
+/* kafle usług: ikony ukryte (zostają w kodzie – do przywrócenia usunięciem tej reguły) */
+.kafle .ikona { display: none; }
+/* wersja 106 */
