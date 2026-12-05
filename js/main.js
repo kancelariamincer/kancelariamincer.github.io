@@ -150,8 +150,10 @@
     setTimeout(() => naglowek.classList.remove("naglowek--wejscie"), 600);
   }
 
+  let pasekWstrzymany = false;           // zmiana języka: korekta przewinięcia nie może wysuwać paska menu
   function aktualizujPasek() {
     const y = window.scrollY;
+    if (pasekWstrzymany) { ostatnieY = y; return; }
     const pasek = naglowek.classList.contains("naglowek--pasek");
     if (!pasek) dolNaglowka = naglowek.offsetTop + naglowek.offsetHeight;  // naturalne położenie
     const prog = dolNaglowka + 40;                                        // nagłówek już poza ekranem
@@ -472,7 +474,8 @@
     // warstwa "wygląd kafla" (tworzona w locie; klasa zj- – pomijana przy zmianie języka)
     let wk = opis.querySelector(":scope > .zj-kafel");
     if (!wk) { wk = document.createElement("span"); wk.className = "zj-kafel"; wk.setAttribute("aria-hidden", "true"); opis.prepend(wk); }
-    wk.textContent = naz.textContent.trim();
+    wk.innerHTML = '<span class="zj-kafel__okno"><span class="zj-kafel__tekst"></span></span>';
+    wk.querySelector(".zj-kafel__tekst").textContent = naz.textContent.trim();
     opis.style.setProperty("--kn-font", cs.fontFamily);
     opis.style.setProperty("--kn-opsz", parseFloat(cs.fontSize).toFixed(1));
     opis.style.setProperty("--kn-ls", ((parseFloat(cs.letterSpacing) || 0) * k).toFixed(3) + "px");
@@ -482,8 +485,69 @@
     const dolK = przycisk.clientHeight - (naz.offsetTop + naz.offsetHeight);
     opis.style.setProperty("--kn-dol", (dolK * hk / sy).toFixed(2) + "px");
     opis.style.setProperty("--kn-bok", (naz.offsetLeft * k).toFixed(2) + "px");
+    // maska 20 px (na ekranie) tuż pod nazwą; zjazd nazwy = 2× ruch dolnej krawędzi (względem okienka: tyle, o ile zjeżdża krawędź)
+    opis.style.setProperty("--kn-maska", (20 / sy).toFixed(2) + "px");
+    const tekstH = wk.querySelector(".zj-kafel__tekst").offsetHeight;   // nazwa musi w całości schować się pod maską
+    opis.style.setProperty("--kn-zjazd", Math.max(prostOkna.bottom - prostKafla.top - prostKafla.height, tekstH + 20 / sy).toFixed(1) + "px");
     return { s, sy, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
   }
+  // nazwa w warstwie kafla: na ekranie zjeżdża (otwieranie) / wraca (zamykanie) 2× szybciej niż dolna krawędź okienka
+  // nazwa w warstwie kafla – zawsze w rozmiarze z kafla (kompensacja skali okienka):
+  // komputer/tablet: na ekranie zjeżdża (otwieranie) / wraca (zamykanie) 2× szybciej niż dolna krawędź, pod maską;
+  // telefon: przesuwa się tylko o 5 px i znika (otwieranie) / pojawia się (zamykanie).
+  // Klatki liczone z góry i zsynchronizowane z przejściem okienka (bez opóźnienia o klatkę).
+  const krzywaCss = (x1, y1, x2, y2) => (t) => {
+    let a = t;
+    for (let i = 0; i < 10; i++) {
+      const x = 3 * x1 * a * (1 - a) ** 2 + 3 * x2 * a * a * (1 - a) + a ** 3 - t;
+      const dx = 3 * x1 * (1 - a) ** 2 + 6 * (x2 - x1) * a * (1 - a) + 3 * (1 - x2) * a * a;
+      if (Math.abs(dx) < 1e-6) break;
+      a = Math.min(1, Math.max(0, a - x / dx));
+    }
+    return 3 * y1 * a * (1 - a) ** 2 + 3 * y2 * a * a * (1 - a) + a ** 3;
+  };
+  const easeInOutCss = krzywaCss(0.42, 0, 0.58, 1);
+  function prowadzNazwe(opis, otwieranie, czas, R0, R1) {
+    const t = opis.querySelector(".zj-kafel__tekst");
+    if (!t) return;
+    t.getAnimations().forEach((x) => x.cancel());
+    const wysPelna = opis.offsetHeight, szerPelna = opis.offsetWidth;
+    const tel = window.innerWidth < 640;
+    const lokalnieDol = t.offsetTop + t.offsetHeight;             // dół nazwy w układzie okienka
+    const rect = (E) => ({ top: R0.top + (R1.top - R0.top) * E, h: R0.height + (R1.height - R0.height) * E,
+                           w: R0.width + (R1.width - R0.width) * E });
+    const kafel = otwieranie ? R0 : R1;                           // prostokąt kafla
+    const sK = kafel.width / szerPelna;                           // skala, w której nazwa ma rozmiar z kafla
+    const N = 40, klatki = [];
+    let tekstStart = null;
+    for (let i = 0; i <= N; i++) {
+      const E = easeInOutCss(i / N), r = rect(E);
+      const skala = r.h / wysPelna, skalaX = r.w / szerPelna;
+      const dol = r.top + r.h, naturalnie = r.top + lokalnieDol * skala;
+      let dy, op = 1;
+      if (tel) {
+        dy = 5 * (otwieranie ? E : 1 - E);
+        op = otwieranie ? 1 - E : E;
+      } else if (otwieranie) {
+        if (tekstStart === null) tekstStart = naturalnie;
+        dy = tekstStart + 2 * (dol - (R0.top + R0.height)) - naturalnie;
+      } else {
+        const sKon = R1.height / wysPelna;
+        const tekstKoniec = R1.top + R1.height - (wysPelna - lokalnieDol) * sKon;
+        dy = tekstKoniec + 2 * (dol - (R1.top + R1.height)) - naturalnie;
+      }
+      klatki.push({
+        offset: i / N,
+        transform: `translateY(${(Math.max(0, dy) / skala).toFixed(2)}px) scale(${(sK / skalaX).toFixed(4)})`,
+        opacity: op
+      });
+    }
+    t.style.transformOrigin = "50% 100%";
+    const anim = t.animate(klatki, { duration: czas, easing: "linear", fill: otwieranie ? "forwards" : "none" });
+    const przejscie = opis.getAnimations().find((x) => x.transitionProperty === "transform");
+    if (przejscie && przejscie.startTime !== null) anim.startTime = przejscie.startTime;
+  }
+
   function prostokatKafla(kafel, przycisk, powiekszony) {
     const r = kafel.getBoundingClientRect();
     if (!powiekszony) return r;
@@ -524,6 +588,8 @@
     opis.classList.toggle("morf-zoom", najechany);
     opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
     opis.style.borderRadius = promien.toFixed(2) + "px";
+    opis._dolKafla = T.top + T.height; opis._wysKafla = T.height;
+    prowadzNazwe(opis, false, CZAS_ZAMYKANIA, P, T);
     clearTimeout(opis._morfKoniec);
     opis._morfKoniec = setTimeout(() => {
       opis.classList.remove("otwarty", "morf-zamyk", "morf-kafel", "morf-ukryj", "morf-zoom");
@@ -587,6 +653,7 @@
       opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
       opis.style.borderRadius = "";
       opis.classList.remove("morf-kafel", "morf-ukryj", "morf-zoom");
+      prowadzNazwe(opis, true, 500, T, P);
       opis._morfKoniec = setTimeout(() => {
         opis.classList.remove("morf-anim");
         opis.style.transform = ""; opis.style.transformOrigin = "";
@@ -611,70 +678,6 @@
   }
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
-
-  // dane kontaktowe w rogu (komputer): najechanie na tel. lub e-mail powiększa linijkę 2× – jak ikony w Docku macOS:
-  // sąsiednie linijki rosną tym mniej, im dalej są od kursora, i rozsuwają się w górę (blok stoi przy dolnej krawędzi)
-  (function () {
-    const mysz = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
-    if (!blokKontaktu) return;
-    const linie = [blokKontaktu.querySelector(".kontakt__jezyk"), blokKontaktu.querySelector(".kontakt__godziny"),
-                   ...blokKontaktu.querySelectorAll(".kontakt__maly a")].filter(Boolean);
-    const strefa = [...blokKontaktu.querySelectorAll(".kontakt__maly a")];
-    if (strefa.length < 2) return;
-    let baza = null, ramka = 0, yKursora = 0;
-    const zmierz = () => {
-      linie.forEach((el) => { el.style.transition = "none"; el.style.transform = ""; });
-      baza = linie.map((el) => { const r = el.getBoundingClientRect(); return { gora: r.top, dol: r.bottom, srodek: r.top + r.height / 2, h: r.height }; });
-      void blokKontaktu.offsetWidth;
-      linie.forEach((el) => { el.style.transition = ""; });
-    };
-    const rysuj = () => {
-      ramka = 0;
-      if (!baza) return;
-      const lh = baza[baza.length - 1].h, R = 2.6 * lh, n = baza.length;
-      const skale = baza.map((b) => {
-        const d = Math.abs(yKursora - b.srodek);
-        return 1 + 0.5 * (d < R ? (Math.cos(Math.PI * d / R) + 1) / 2 : 0);   // 1,5× pod kursorem, łagodnie mniej dalej
-      });
-      // linijka pod kursorem zostaje pod kursorem (jak ikona w Docku), linijki nad nią rozsuwają się w górę, pod nią – w dół
-      let k = 0;
-      baza.forEach((b, i) => { if (Math.abs(yKursora - b.srodek) < Math.abs(yKursora - baza[k].srodek)) k = i; });
-      const t = Math.max(0, Math.min(1, (yKursora - baza[k].gora) / baza[k].h));
-      const nowe = new Array(n);
-      const gk = yKursora - t * baza[k].h * skale[k];
-      nowe[k] = { gora: gk, dol: gk + baza[k].h * skale[k] };
-      for (let i = k - 1; i >= 0; i--) {
-        const przerwa = baza[i + 1].gora - baza[i].dol, dol = nowe[i + 1].gora - przerwa;
-        nowe[i] = { gora: dol - baza[i].h * skale[i], dol };
-      }
-      for (let i = k + 1; i < n; i++) {
-        const przerwa = baza[i].gora - baza[i - 1].dol, gora = nowe[i - 1].dol + przerwa;
-        nowe[i] = { gora, dol: gora + baza[i].h * skale[i] };
-      }
-      linie.forEach((el, i) => {
-        const dy = (nowe[i].gora + nowe[i].dol) / 2 - baza[i].srodek;
-        el.style.transform = `translateY(${dy.toFixed(1)}px) scale(${skale[i].toFixed(3)})`;
-      });
-    };
-    const wyjdz = () => {
-      if (!blokKontaktu.classList.contains("kontakt--dok")) return;
-      blokKontaktu.classList.remove("kontakt--dok");
-      linie.forEach((el) => { el.style.transform = ""; });
-      baza = null;
-    };
-    document.addEventListener("mousemove", (e) => {
-      if (!mysz.matches || parseFloat(root.style.getPropertyValue("--maly-krycie") || "0") < 0.5) { wyjdz(); return; }
-      if (!baza && !strefa.some((a) => a.contains(e.target))) return;      // start: kursor na tel. lub e-mailu
-      if (!baza) { zmierz(); blokKontaktu.classList.add("kontakt--dok"); }
-      // koniec: kursor wyszedł poza obszar linijek tel./e-mail (z zapasem pół linijki) lub poza blok w poziomie
-      const g = baza[linie.length - 2], d = baza[linie.length - 1];
-      const r = blokKontaktu.getBoundingClientRect();
-      if (e.clientY < g.srodek - g.h || e.clientY > d.srodek + d.h || e.clientX < r.left - 40 || e.clientX > r.right + 20) { wyjdz(); return; }
-      yKursora = Math.max(g.srodek, Math.min(d.srodek, e.clientY));
-      if (!ramka) ramka = requestAnimationFrame(rysuj);
-    }, { passive: true });
-    window.addEventListener("scroll", wyjdz, { passive: true });
-  })();
 
   // dane kontaktowe w rogu ekranu: jeśli powiększony kafel na nie nachodzi – znikają razem z powiększaniem
   function kontaktPodKaflem() {
@@ -957,10 +960,23 @@
         }
         return k;
       };
+      // kotwica przewijania: pierwszy element treści widoczny u góry ekranu – po podmianie tekstów
+      // zostaje dokładnie w tym samym miejscu (strona się nie przesuwa)
+      const kotwica = [...document.querySelectorAll(".sekcja h1, .sekcja h2, .sekcja h3, .sekcja p, .sekcja li, .kafel, .mapa, .faq__pytanie")]
+        .find((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top >= -2; });
+      const kotwicaY = kotwica ? kotwica.getBoundingClientRect().top : 0;
       // kopie ze starym tekstem (przed podmianą)
       const stare = jednostki.map(klonuj);
       // podmiana treści w oryginałach
       bloki.forEach(([zywy, wzor]) => podmien(zywy, wzor));
+      if (kotwica) {
+        const dy = kotwica.getBoundingClientRect().top - kotwicaY;
+        if (Math.abs(dy) >= 1) {
+          pasekWstrzymany = true;
+          window.scrollTo({ top: window.scrollY + dy, behavior: "instant" });
+          setTimeout(() => { pasekWstrzymany = false; }, 400);
+        }
+      }
       const nowe = jednostki.map(klonuj);
 
       if (jednostki.length) {
@@ -999,7 +1015,8 @@
         trwaZmiana = false;
       }
     } catch (blad) {
-      window.location.href = url;   // awaryjnie: zwykłe przejście na drugą stronę
+      try { sessionStorage.setItem("jezyk-przewiniecie", String(Math.round(window.scrollY))); } catch (e) {}
+      window.location.href = url;   // awaryjnie: zwykłe przejście na drugą stronę (z zachowaniem miejsca na stronie)
     }
   }
 
@@ -1007,6 +1024,7 @@
     const a = e.target.closest("[data-przelacznik]");
     if (!a) return;
     e.preventDefault();
+    a.blur();                                  // fokus nie zostaje na podmienianym linku (Safari przewijał wtedy stronę)
     if (a.hasAttribute("aria-current")) return;
     zmienJezyk(a.href.split("#")[0], true);
   });

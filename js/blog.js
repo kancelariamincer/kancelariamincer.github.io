@@ -752,7 +752,8 @@
         zmiana = false;
       }, 1200);
     } catch (e) {
-      location.href = url;                       // awaryjnie: zwykłe przejście
+      try { sessionStorage.setItem("jezyk-przewiniecie", String(Math.round(window.scrollY))); } catch (e) {}
+      location.href = url;                       // awaryjnie: zwykłe przejście (z zachowaniem miejsca na stronie)
     }
   }
   document.querySelectorAll(".blog-jezyki a, .kontakt__jezyk a").forEach((a) => a.addEventListener("click", (e) => {

@@ -3244,9 +3244,6 @@ html.anim .omnie__zdjecie.linia.widoczna {
   display: flex; align-items: flex-end; justify-content: center; text-align: center;
   padding: 0 var(--kn-bok, 0px) var(--kn-dol, 0px);
   border-radius: inherit;
-  background:
-    linear-gradient(to bottom, rgba(238,231,220,0) 18%, rgba(238,231,220,.78) 46%, rgb(238,231,220) 64%),
-    rgba(238,231,220,.5);
   font-family: var(--kn-font, var(--szeryf)); font-size: var(--kn-roz, 25px); line-height: var(--kn-lh, 1.2); color: var(--tekst);
   letter-spacing: var(--kn-ls, 0);
   font-variation-settings: "opsz" var(--kn-opsz, 24);    /* krój optyczny jak na kaflu (Newsreader zmienia kształt liter z rozmiarem) */
@@ -3274,4 +3271,94 @@ html.anim .omnie__zdjecie.linia.widoczna {
 /* gradient i rozmycie pod danymi kontaktowymi znikają razem z nimi, gdy powiększony kafel na nie nachodzi */
 .gradient-kontakt { transition: opacity .35s ease-in-out; }
 html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
-/* wersja 122 */
+/* =====================================================================
+   v123
+   ===================================================================== */
+/* warstwa "wygląd kafla": zanik kafla osobno (::before), nazwa zawsze widoczna – chowa się ruchem pod maską */
+.kafle .opis > .zj-kafel { opacity: 1 !important; transition: none; }
+.kafle .opis > .zj-kafel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(238,231,220,0) 18%, rgba(238,231,220,.78) 46%, rgb(238,231,220) 64%),
+    rgba(238,231,220,.5);
+  opacity: 0; transition: opacity .25s ease .03s;
+}
+.kafle .opis > .zj-kafel { isolation: isolate; }
+.kafle .opis.morf-kafel > .zj-kafel::before { opacity: 1; }
+.kafle .opis.morf-zamyk > .zj-kafel::before { transition: opacity .3s ease .1s; }
+.kafle .opis.morf-bez > .zj-kafel::before, .kafle .opis.morf-bez .zj-kafel__tekst { transition: none !important; }
+/* nazwa zjeżdża w dół 2× szybciej niż dolna krawędź kafla; tuż pod nią maska z 20-pikselowym zanikiem */
+.zj-kafel__okno {
+  display: block;
+  padding-bottom: var(--kn-maska, 20px); margin-bottom: calc(-1 * var(--kn-maska, 20px));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--kn-maska, 20px)), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--kn-maska, 20px)), transparent 100%);
+}
+.zj-kafel__tekst { display: block; }   /* przesunięcie ustawia skrypt w każdej klatce (dokładnie 2× ruch dolnej krawędzi) */
+/* tytuł okienka wchodzi z góry (10 px), ease-out z sekundowym wyhamowaniem */
+.kafle .opis__tresc::before { transition: transform 1s cubic-bezier(0, 0, 0.2, 1); }
+.kafle .opis.morf-ukryj .opis__tresc::before { transform: translateY(-10px); transition: none; }
+/* delikatny podlew pod tekstami okienka w kolorze strony (miękki zanik jak poświata pod kursorem) */
+.kafle .opis__tresc, .kafle .opis__tresc::before {
+  text-shadow: 0 0 3px rgba(238, 231, 220, .9), 0 0 8px rgba(238, 231, 220, .6);
+}
+/* × w okienku – jak na blogu: kółko 20 px w kolorze strony, ciemny krzyżyk */
+@media (min-width: 0px) {
+  .kafle .opis__zamknij {
+    width: 20px; height: 20px; border-radius: 50%; filter: none;
+    background:
+      linear-gradient(45deg,  transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+      linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+      var(--tlo);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+  .kafle .opis__zamknij:hover { opacity: .75; }
+  /* strzałka na kaflu w tym samym stylu: kółko 20 px, mniejsza ciemna strzałka w środku */
+  .kafle .kafel__strzalka {
+    width: 20px; height: 20px; border-radius: 50%; filter: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.2 4.2 17.6 15.6' fill='none' stroke='%2326231f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / 9px auto no-repeat,
+      var(--tlo);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+}
+/* telefon/iPad: zdjęcie w okienku bez osobnej warstwy kompozycji (Safari na iOS potrafiło jej nie narysować) */
+@media (hover: none), (max-width: 1099px) {
+  .kafle .opis::before { will-change: auto; }
+  .kafle .opis.morf-zoom::before { transform: none; }
+}
+
+/* =====================================================================
+   v126
+   ===================================================================== */
+/* okienko: bez jasnej obwódki – pod warstwami zdjęcia i zaniku nie ma już jasnego tła, które prześwitywało
+   na wygładzonych zaokrąglonych krawędziach; warstwy sięgają piksel poza brzeg (przycięte przez okienko) */
+.kafle .opis, .kafle .opis--dol { background: transparent; overflow: hidden; }
+.kafle .opis::before, .kafle .opis::after { inset: -1px; }
+/* podlew pod tekstami okienka 2× szerszy */
+.kafle .opis__tresc, .kafle .opis__tresc::before {
+  text-shadow: 0 0 6px rgba(238, 231, 220, .9), 0 0 16px rgba(238, 231, 220, .6);
+}
+/* okienko: pod zdjęciem pełny kolor strony – przy przenikaniu wyglądu kafla i okienka nic nie prześwituje
+   (pas pod przesuniętym zdjęciem był przez chwilę półprzezroczysty) */
+.kafle .opis::before { background-color: var(--tlo-jasne); }
+/* blog (komputer): pod danymi kontaktowymi ten sam gradient i rozmycie co na stronie głównej
+   (zamiast prostokątnego podlewu za samym tekstem) */
+@media (min-width: 1100px) {
+  .blog .gradient-kontakt { display: block; }
+  .kontakt--blog::before { content: none; }
+}
+/* dane kontaktowe w rogu (strona główna i blog): po najechaniu na tel./e-mail zamiast białej obwódki
+   podlew w kolorze strony z cieniem jak pod belką kontaktową na telefonie; wchodzi tak jak powiększanie tekstu (0,5 s) */
+.kontakt__duzy a, .kontakt__maly a {
+  border-color: transparent !important;
+  background-color: rgba(238, 231, 220, 0);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0);
+  transition: transform .5s ease-in-out, background-color .5s ease-in-out, box-shadow .5s ease-in-out;
+}
+.kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
+.kontakt__maly a:hover, .kontakt__maly a:focus-visible {
+  background-color: rgb(238, 231, 220);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+}
+/* wersja 129 */
