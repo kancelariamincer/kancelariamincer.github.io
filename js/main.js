@@ -454,19 +454,90 @@
     if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: malyRuch.matches ? "auto" : "smooth" });
   }
 
+  // ---- płynne przejście kafel ↔ okienko (FLIP): okienko startuje dokładnie w miejscu i rozmiarze kafla ----
+  const MORF = !malyRuch.matches;
+  function przesuniecieBazowe(opis) {           // własne przesunięcie okienka z CSS (np. translateY(-50%) na telefonie)
+    const t = getComputedStyle(opis).transform;
+    if (!t || t === "none") return [0, 0];
+    const m = new DOMMatrixReadOnly(t);
+    return [m.m41, m.m42];
+  }
+  function wygladKafla(opis, przycisk, prostKafla, prostOkna) {
+    // warstwa "wygląd kafla" w okienku: nazwa w tym samym miejscu i rozmiarze co na kaflu (z uwzględnieniem skali)
+    const naz = przycisk.querySelector(".kafel__nazwa"), cs = getComputedStyle(naz);
+    const hk = prostKafla.width / przycisk.offsetWidth;         // powiększenie kafla (najechanie)
+    const s = prostKafla.width / prostOkna.width;               // skala okienka na starcie (poziomo)
+    const sy = prostKafla.height / prostOkna.height;            // pionowo (kafel 258 × 260 – nie idealny kwadrat)
+    const k = hk / s;
+    // warstwa "wygląd kafla" (tworzona w locie; klasa zj- – pomijana przy zmianie języka)
+    let wk = opis.querySelector(":scope > .zj-kafel");
+    if (!wk) { wk = document.createElement("span"); wk.className = "zj-kafel"; wk.setAttribute("aria-hidden", "true"); opis.prepend(wk); }
+    wk.textContent = naz.textContent.trim();
+    opis.style.setProperty("--kn-font", cs.fontFamily);
+    opis.style.setProperty("--kn-opsz", parseFloat(cs.fontSize).toFixed(1));
+    opis.style.setProperty("--kn-ls", ((parseFloat(cs.letterSpacing) || 0) * k).toFixed(3) + "px");
+    opis.style.setProperty("--kn-roz", (parseFloat(cs.fontSize) * k).toFixed(2) + "px");
+    opis.style.setProperty("--kn-lh", (parseFloat(cs.lineHeight) * k || parseFloat(cs.fontSize) * 1.2 * k).toFixed(2) + "px");
+    // odstęp napisu od dołu i boków – z rzeczywistego położenia pudełka nazwy w kaflu
+    const dolK = przycisk.clientHeight - (naz.offsetTop + naz.offsetHeight);
+    opis.style.setProperty("--kn-dol", (dolK * hk / sy).toFixed(2) + "px");
+    opis.style.setProperty("--kn-bok", (naz.offsetLeft * k).toFixed(2) + "px");
+    return { s, sy, promien: parseFloat(getComputedStyle(przycisk).borderTopLeftRadius) * hk / s };
+  }
+  function prostokatKafla(kafel, przycisk, powiekszony) {
+    const r = kafel.getBoundingClientRect();
+    if (!powiekszony) return r;
+    const k = 278 / 258, w = r.width * k, h = r.height * k;
+    return { left: r.left - (w - r.width) / 2, top: r.top - (h - r.height) / 2, width: w, height: h };
+  }
+
   function zamknijOpis() {
     if (!otwarty) return;
     const { kafel, przycisk, opis } = otwarty;
     przycisk.setAttribute("aria-expanded", "false");
-    opis.classList.remove("otwarty");
     kafel.classList.remove("kafel--otwarty");
-    if (!przycisk.matches(":hover")) kafel.classList.remove("kafel--powiekszony");
+    // kursor nad kaflem (także gdy w tym miejscu leży jeszcze okienko) – okienko wraca do powiększonego kafla
+    const rk = kafel.getBoundingClientRect();
+    const najechany = zHoverDuzy() && (przycisk.matches(":hover") ||
+      (ostatniX >= rk.left && ostatniX <= rk.right && ostatniY >= rk.top && ostatniY <= rk.bottom));
+    if (!najechany) kafel.classList.remove("kafel--powiekszony");
     root.classList.remove("opis-otwarty");
     aktualizujKontakt();
-    const doUkrycia = opis;
-    setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
     otwarty = null;
+    if (!MORF || opis.hidden) {
+      opis.classList.remove("otwarty");
+      const doUkrycia = opis;
+      setTimeout(() => { if (!doUkrycia.classList.contains("otwarty")) doUkrycia.hidden = true; }, 300);
+      return;
+    }
+    // okienko kurczy się z powrotem do kafla (0,5 s)
+    opis.style.transform = "";
+    opis.classList.remove("morf-anim");
+    const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
+    const T = prostokatKafla(kafel, przycisk, najechany);
+    const { s, sy, promien } = wygladKafla(opis, przycisk, T, P);
+    kafel.classList.add("kafel--zamykany");
+    opis.style.transformOrigin = "0 0";
+    opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
+    void opis.offsetWidth;
+    opis.classList.add("morf-zamyk", "morf-kafel", "morf-ukryj");
+    opis.classList.toggle("morf-zoom", najechany);
+    opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
+    opis.style.borderRadius = promien.toFixed(2) + "px";
+    clearTimeout(opis._morfKoniec);
+    opis._morfKoniec = setTimeout(() => {
+      opis.classList.remove("otwarty", "morf-zamyk", "morf-kafel", "morf-ukryj", "morf-zoom");
+      opis.style.transform = ""; opis.style.borderRadius = ""; opis.style.transformOrigin = "";
+      opis.hidden = true;
+      kafel.classList.remove("kafel--zamykany");
+    }, CZAS_ZAMYKANIA);
+    zamykanieDo = performance.now() + CZAS_ZAMYKANIA;
   }
+  let ostatniX = -1, ostatniY = -1;
+  document.addEventListener("mousemove", (e) => { ostatniX = e.clientX; ostatniY = e.clientY; }, { passive: true });
+  const CZAS_ZAMYKANIA = 500;
+  let zamykanieDo = 0;                 // do kiedy trwa zamykanie poprzedniego okienka (kolejkowanie)
+  const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
 
   function otworzOpis(i) {
     const kafel = kafle[i];
@@ -495,8 +566,37 @@
     przycisk.setAttribute("aria-expanded", "true");
     root.classList.add("opis-otwarty");
     aktualizujKontakt();
-    animujOpis(opis);
-    requestAnimationFrame(() => { opis.classList.add("otwarty"); pokazCaleOkienko(opis); });
+    // poprzednie zamykanie tego okienka (jeśli trwa) – przerwane
+    clearTimeout(opis._morfKoniec);
+    kafel.classList.remove("kafel--zamykany");
+    opis.classList.remove("morf-zamyk", "morf-anim");
+    opis.style.transform = ""; opis.style.borderRadius = "";
+    if (MORF) {
+      // start: okienko w miejscu i rozmiarze kafla (z jego wyglądem), potem rośnie do pełnej wielkości (0,5 s)
+      const P = opis.getBoundingClientRect(), [bx, by] = przesuniecieBazowe(opis);
+      const T = przycisk.getBoundingClientRect();
+      const { s, sy, promien } = wygladKafla(opis, przycisk, T, P);
+      opis.classList.add("morf-bez", "otwarty", "morf-kafel", "morf-ukryj");
+      opis.classList.toggle("morf-zoom", kafel.classList.contains("kafel--powiekszony") && zHoverDuzy());
+      opis.style.transformOrigin = "0 0";
+      opis.style.transform = `translate(${T.left - P.left + bx}px, ${T.top - P.top + by}px) scale(${s}, ${sy})`;
+      opis.style.borderRadius = promien.toFixed(2) + "px";
+      void opis.offsetWidth;
+      opis.classList.remove("morf-bez");
+      opis.classList.add("morf-anim");
+      opis.style.transform = `translate(${bx}px, ${by}px) scale(1, 1)`;
+      opis.style.borderRadius = "";
+      opis.classList.remove("morf-kafel", "morf-ukryj", "morf-zoom");
+      opis._morfKoniec = setTimeout(() => {
+        opis.classList.remove("morf-anim");
+        opis.style.transform = ""; opis.style.transformOrigin = "";
+      }, 500);
+      setTimeout(() => { if (opis.classList.contains("otwarty")) animujOpis(opis); }, 230);
+      requestAnimationFrame(() => pokazCaleOkienko(opis));
+    } else {
+      animujOpis(opis);
+      requestAnimationFrame(() => { opis.classList.add("otwarty"); pokazCaleOkienko(opis); });
+    }
     otwarty = { kafel, przycisk, opis };
     yPrzyOtwarciu = window.scrollY;
   }
@@ -593,6 +693,7 @@
       });
     }
     blokKontaktu && blokKontaktu.classList.toggle("kontakt--pod-kaflem", nachodzi);
+    root.classList.toggle("kontakt-pod-kaflem", nachodzi);
   }
   new MutationObserver(kontaktPodKaflem).observe(document.querySelector(".kafle"), { subtree: true, attributes: true, attributeFilter: ["class"] });
   window.addEventListener("scroll", () => { if (document.querySelector(".kafel--powiekszony")) kontaktPodKaflem(); }, { passive: true });
@@ -646,8 +747,11 @@
       e.stopPropagation();
       kafel.classList.add("kafel--kliknieto");        // napis "Kliknij, żeby przeczytać więcej" znika do zjechania kursorem
       if (otwarty && otwarty.kafel === kafel) { czekaNaPrzewiniecie++; zamknijOpis(); return; }
+      // kolejka: najpierw poprzednie okienko w całości wraca do swojego kafla, dopiero potem rośnie nowe
       zamknijOpis();
-      wysrodkujKafle(() => otworzOpis(i));
+      const nr = ++czekaNaPrzewiniecie;
+      const zaIle = Math.max(0, zamykanieDo - performance.now());
+      setTimeout(() => { if (nr === czekaNaPrzewiniecie) wysrodkujKafle(() => otworzOpis(i)); }, zaIle);
     });
     kafel.querySelector(".opis").addEventListener("click", (e) => e.stopPropagation());
     kafel.querySelector(".opis__zamknij").addEventListener("click", () => { zamknijOpis(); });
