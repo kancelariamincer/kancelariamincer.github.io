@@ -32,7 +32,7 @@
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="blog/">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=5.24.1">
-  <link rel="stylesheet" href="css/style.css?v=106">
+  <link rel="stylesheet" href="css/style.css?v=116">
   <!-- włącza animacje wejścia zanim strona się narysuje -->
   <script src="js/start.js?v=85"></script>
   <script type="application/ld+json">
@@ -369,7 +369,7 @@
         <!-- ========== PRAWO CYWILNE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-cywilne">
-            <span class="kafel__nazwa">Mediacje i ugody</span><i class="ikona ikona--mediacje" aria-hidden="true"><img src="img/ikony/mediacje.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Mediacje i ugody</span><i class="ikona ikona--mediacje" aria-hidden="true"><img src="img/ikony/mediacje.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-cywilne" role="region" aria-label="Mediacje i ugody – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -396,7 +396,7 @@
         <!-- ========== PRAWO SPADKOWE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-spadkowe">
-            <span class="kafel__nazwa">Prawo spadkowe</span><i class="ikona ikona--spadek" aria-hidden="true"><img src="img/ikony/spadek.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Prawo spadkowe</span><i class="ikona ikona--spadek" aria-hidden="true"><img src="img/ikony/spadek.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-spadkowe" role="region" aria-label="Prawo spadkowe – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -425,7 +425,7 @@
         <!-- ========== SZKODY OSOBOWE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-szkody">
-            <span class="kafel__nazwa">Szkody osobowe</span><i class="ikona ikona--mlotek" aria-hidden="true"><img src="img/ikony/mlotek.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Szkody osobowe</span><i class="ikona ikona--mlotek" aria-hidden="true"><img src="img/ikony/mlotek.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-szkody" role="region" aria-label="Szkody osobowe – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -449,7 +449,7 @@
         <!-- ========== OBSŁUGA PRZEDSIĘBIORCÓW ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-przedsiebiorcy">
-            <span class="kafel__nazwa">Obsługa przedsiębiorców</span><i class="ikona ikona--firma" aria-hidden="true"><img src="img/ikony/firma.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Obsługa przedsiębiorców</span><i class="ikona ikona--firma" aria-hidden="true"><img src="img/ikony/firma.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-przedsiebiorcy" role="region" aria-label="Obsługa przedsiębiorców – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -478,7 +478,7 @@
         <!-- ========== PRAWO KARNE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-karne">
-            <span class="kafel__nazwa">Prawo karne</span><i class="ikona ikona--kajdanki" aria-hidden="true"><img src="img/ikony/kajdanki.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Prawo karne</span><i class="ikona ikona--kajdanki" aria-hidden="true"><img src="img/ikony/kajdanki.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-karne" role="region" aria-label="Prawo karne – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -499,7 +499,7 @@
         <!-- ========== PRAWO RODZINNE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-rodzinne">
-            <span class="kafel__nazwa">Prawo rodzinne</span><i class="ikona ikona--waga" aria-hidden="true"><img src="img/ikony/waga.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Prawo rodzinne</span><i class="ikona ikona--waga" aria-hidden="true"><img src="img/ikony/waga.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-rodzinne" role="region" aria-label="Prawo rodzinne – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -549,7 +549,7 @@
         <!-- ========== PRAWO PRACY ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-pracy">
-            <span class="kafel__nazwa">Prawo pracy</span><i class="ikona ikona--segregatory" aria-hidden="true"><img src="img/ikony/segregatory.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Prawo pracy</span><i class="ikona ikona--segregatory" aria-hidden="true"><img src="img/ikony/segregatory.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-pracy" role="region" aria-label="Prawo pracy – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -591,7 +591,7 @@
         <!-- ========== PRAWO RZECZOWE ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-rzeczowe">
-            <span class="kafel__nazwa">Prawo rzeczowe</span><i class="ikona ikona--ksiega" aria-hidden="true"><img src="img/ikony/ksiega.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Prawo rzeczowe</span><i class="ikona ikona--ksiega" aria-hidden="true"><img src="img/ikony/ksiega.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-rzeczowe" role="region" aria-label="Prawo rzeczowe – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -628,7 +628,7 @@
         <!-- ========== ODZYSKIWANIE DŁUGÓW ========== -->
         <li class="kafel linia">
           <button class="kafel__przycisk" type="button" aria-expanded="false" aria-controls="opis-dlugi">
-            <span class="kafel__nazwa">Odzyskiwanie długów</span><i class="ikona ikona--pieniadze" aria-hidden="true"><img src="img/ikony/pieniadze.webp" alt=""></i>
+            <span class="kafel__zdjecie" aria-hidden="true"></span><span class="kafel__nazwa">Odzyskiwanie długów</span><i class="ikona ikona--pieniadze" aria-hidden="true"><img src="img/ikony/pieniadze.webp" alt=""></i><span class="kafel__strzalka" aria-hidden="true"></span>
           </button>
           <div class="opis" id="opis-dlugi" role="region" aria-label="Odzyskiwanie długów – zakres pomocy" hidden>
             <button class="opis__zamknij" type="button" aria-label="Zamknij">×</button>
@@ -665,11 +665,12 @@
         <span class="linia">od 9:00 — 17:00</span>
       </div>
       <div class="info info--3 tekst">
-        <span class="linia">tel: <a href="tel:+48780147406">780-147-406</a></span><br>
-        <span class="linia">e-mail: <a href="mailto:kancelaria@adwokat-mincer.com">kancelaria@adwokat-mincer.com</a></span>
+        <span class="linia"><a href="tel:+48780147406">tel: 780-147-406</a></span><br>
+        <span class="linia"><a href="mailto:kancelaria@adwokat-mincer.com">e-mail: kancelaria@adwokat-mincer.com</a></span>
       </div>
 
       <div class="mapa linia" id="mapa" role="region" aria-label="Mapa Krakowa z biurami kancelarii">
+        <span class="mapa__etykieta" aria-hidden="true">Kraków centrum</span>
         <!-- Mapa interaktywna (MapLibre + OpenFreeMap). Bez JavaScriptu widać poniższe linki. -->
         <div class="mapa__zastepstwo">
           <a class="adres" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20%C5%9Awi%C4%99tej%20Anny%209%2C%20Krak%C3%B3w" data-adres="ul. Świętej Anny 9, Kraków">ul. Świętej Anny 9 – pokaż na mapie</a>
@@ -789,8 +790,8 @@
         <a href="mailto:kancelaria@adwokat-mincer.com">kancelaria@adwokat-mincer.com</a>
       </p>
       <p class="kontakt__maly" aria-hidden="true">
-        tel: <a href="tel:+48780147406" tabindex="-1">+48 780 147 406</a><br>
-        e-mail: <a href="mailto:kancelaria@adwokat-mincer.com" tabindex="-1">kancelaria@adwokat-mincer.com</a>
+        <a href="tel:+48780147406" tabindex="-1">tel: +48 780 147 406</a><br>
+        <a href="mailto:kancelaria@adwokat-mincer.com" tabindex="-1">e-mail: kancelaria@adwokat-mincer.com</a>
       </p>
     </div>
     </div>
@@ -826,6 +827,6 @@
 
   <script src="js/zgody.js?v=85"></script>
   <script src="vendor/maplibre/maplibre-gl-csp.js?v=5.24.1"></script>
-  <script src="js/main.js?v=101"></script>
+  <script src="js/main.js?v=116"></script>
 </body>
 </html>

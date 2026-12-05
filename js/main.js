@@ -387,8 +387,8 @@
      kafla; dolny rząd: do dołu kafla. Wysokość = długość treści.
      Okienko wchodzi na krycie w 0,5 s, a tekst w nim – linijka po linijce.
      ========================================================= */
-  const CZAS_OPISU = 100;                 // ms – jedna linijka w okienku
-  const ZAKLADKA_OPISU = 0.45 * CZAS_OPISU; // kolejna linijka startuje po 45% czasu poprzedniej
+  const CZAS_OPISU = 450;                 // ms – jedna linijka w okienku (dłuższe, łagodne wejście)
+  const ZAKLADKA_OPISU = 12;              // ms – kolejna linijka startuje tuż po poprzedniej: tekst wchodzi prawie cały naraz
   root.style.setProperty("--czas-opisu", CZAS_OPISU + "ms");
 
   const kafle = [...document.querySelectorAll(".kafel")];
@@ -479,11 +479,13 @@
       kafel.classList.add("kafel--powiekszony");
     }
     const kol = i % 5, rzad = Math.floor(i / 5);
-    // okienko (770 px, ok. 65–70 znaków w linijce) pojawia się w miejscu kafla: kolumny 1–3 – od lewej krawędzi kafla,
-    // 4–5 – do prawej krawędzi kafla (żeby nie wyszło poza siatkę)
+    // okienko (770 px, ok. 65–70 znaków w linijce) pojawia się w miejscu kafla
     // (na komputerze kliknięty kafel jest powiększony o 10 px z każdej strony – okienko trzyma się jego krawędzi)
     const pow = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches ? 10 : 0;
-    opis.style.setProperty("--opis-x", kol <= 2 ? -pow : 258 + pow - 770);
+    // skrajne kolumny: okienko równo z zewnętrzną krawędzią kafla; środkowe – położenie pośrednie
+    // (średnia ważona skrajnych), więc nad środkowym kafla okienko jest dokładnie na jego środku
+    const xLewy = -pow, xPrawy = 258 + pow - 770;
+    opis.style.setProperty("--opis-x", (xLewy + (xPrawy - xLewy) * kol / 4).toFixed(2));
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
     const tresc = opis.querySelector(".opis__tresc");
@@ -509,6 +511,91 @@
   }
   document.querySelectorAll(".opis__tresc").forEach((t) =>
     t.addEventListener("scroll", () => zanikOpisu(t), { passive: true }));
+
+  // dane kontaktowe w rogu (komputer): najechanie na tel. lub e-mail powiększa linijkę 2× – jak ikony w Docku macOS:
+  // sąsiednie linijki rosną tym mniej, im dalej są od kursora, i rozsuwają się w górę (blok stoi przy dolnej krawędzi)
+  (function () {
+    const mysz = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
+    if (!blokKontaktu) return;
+    const linie = [blokKontaktu.querySelector(".kontakt__jezyk"), blokKontaktu.querySelector(".kontakt__godziny"),
+                   ...blokKontaktu.querySelectorAll(".kontakt__maly a")].filter(Boolean);
+    const strefa = [...blokKontaktu.querySelectorAll(".kontakt__maly a")];
+    if (strefa.length < 2) return;
+    let baza = null, ramka = 0, yKursora = 0;
+    const zmierz = () => {
+      linie.forEach((el) => { el.style.transition = "none"; el.style.transform = ""; });
+      baza = linie.map((el) => { const r = el.getBoundingClientRect(); return { gora: r.top, dol: r.bottom, srodek: r.top + r.height / 2, h: r.height }; });
+      void blokKontaktu.offsetWidth;
+      linie.forEach((el) => { el.style.transition = ""; });
+    };
+    const rysuj = () => {
+      ramka = 0;
+      if (!baza) return;
+      const lh = baza[baza.length - 1].h, R = 2.6 * lh, n = baza.length;
+      const skale = baza.map((b) => {
+        const d = Math.abs(yKursora - b.srodek);
+        return 1 + 0.5 * (d < R ? (Math.cos(Math.PI * d / R) + 1) / 2 : 0);   // 1,5× pod kursorem, łagodnie mniej dalej
+      });
+      // linijka pod kursorem zostaje pod kursorem (jak ikona w Docku), linijki nad nią rozsuwają się w górę, pod nią – w dół
+      let k = 0;
+      baza.forEach((b, i) => { if (Math.abs(yKursora - b.srodek) < Math.abs(yKursora - baza[k].srodek)) k = i; });
+      const t = Math.max(0, Math.min(1, (yKursora - baza[k].gora) / baza[k].h));
+      const nowe = new Array(n);
+      const gk = yKursora - t * baza[k].h * skale[k];
+      nowe[k] = { gora: gk, dol: gk + baza[k].h * skale[k] };
+      for (let i = k - 1; i >= 0; i--) {
+        const przerwa = baza[i + 1].gora - baza[i].dol, dol = nowe[i + 1].gora - przerwa;
+        nowe[i] = { gora: dol - baza[i].h * skale[i], dol };
+      }
+      for (let i = k + 1; i < n; i++) {
+        const przerwa = baza[i].gora - baza[i - 1].dol, gora = nowe[i - 1].dol + przerwa;
+        nowe[i] = { gora, dol: gora + baza[i].h * skale[i] };
+      }
+      linie.forEach((el, i) => {
+        const dy = (nowe[i].gora + nowe[i].dol) / 2 - baza[i].srodek;
+        el.style.transform = `translateY(${dy.toFixed(1)}px) scale(${skale[i].toFixed(3)})`;
+      });
+    };
+    const wyjdz = () => {
+      if (!blokKontaktu.classList.contains("kontakt--dok")) return;
+      blokKontaktu.classList.remove("kontakt--dok");
+      linie.forEach((el) => { el.style.transform = ""; });
+      baza = null;
+    };
+    document.addEventListener("mousemove", (e) => {
+      if (!mysz.matches || parseFloat(root.style.getPropertyValue("--maly-krycie") || "0") < 0.5) { wyjdz(); return; }
+      if (!baza && !strefa.some((a) => a.contains(e.target))) return;      // start: kursor na tel. lub e-mailu
+      if (!baza) { zmierz(); blokKontaktu.classList.add("kontakt--dok"); }
+      // koniec: kursor wyszedł poza obszar linijek tel./e-mail (z zapasem pół linijki) lub poza blok w poziomie
+      const g = baza[linie.length - 2], d = baza[linie.length - 1];
+      const r = blokKontaktu.getBoundingClientRect();
+      if (e.clientY < g.srodek - g.h || e.clientY > d.srodek + d.h || e.clientX < r.left - 40 || e.clientX > r.right + 20) { wyjdz(); return; }
+      yKursora = Math.max(g.srodek, Math.min(d.srodek, e.clientY));
+      if (!ramka) ramka = requestAnimationFrame(rysuj);
+    }, { passive: true });
+    window.addEventListener("scroll", wyjdz, { passive: true });
+  })();
+
+  // dane kontaktowe w rogu ekranu: jeśli powiększony kafel na nie nachodzi – znikają razem z powiększaniem
+  function kontaktPodKaflem() {
+    const pow = document.querySelector(".kafel--powiekszony .kafel__przycisk");
+    let nachodzi = false;
+    if (pow && blokKontaktu && getComputedStyle(blokKontaktu).visibility !== "hidden") {
+      const r = pow.getBoundingClientRect();
+      // docelowy rozmiar powiększonego kafla (skala 278/258 od środka), niezależnie od fazy animacji
+      const s = 278 / 258, sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+      const w0 = pow.offsetWidth * s / 2, h0 = pow.offsetHeight * s / 2;
+      const k = { left: sx - w0, right: sx + w0, top: sy - h0, bottom: sy + h0 };
+      nachodzi = [...blokKontaktu.querySelectorAll("*")].some((el) => {
+        if (!el.childNodes.length || el.children.length) return false;   // tylko elementy z tekstem
+        const e = el.getBoundingClientRect();
+        return e.width > 0 && e.left < k.right && e.right > k.left && e.top < k.bottom && e.bottom > k.top;
+      });
+    }
+    blokKontaktu && blokKontaktu.classList.toggle("kontakt--pod-kaflem", nachodzi);
+  }
+  new MutationObserver(kontaktPodKaflem).observe(document.querySelector(".kafle"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("scroll", () => { if (document.querySelector(".kafel--powiekszony")) kontaktPodKaflem(); }, { passive: true });
 
   // dłuższe zatrzymanie kursora (2 s) – kafel delikatnie się powiększa i pokazuje zachętę
   const zHover = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -928,18 +1015,32 @@
           paint: { "text-color": K.dzielnice, "text-halo-color": K.halo, "text-halo-width": 1.6 } },
       ],
     };
+    // myszka: mapa jest oddalona o 15% przez skalowanie CSS warstwy z mapą (kadr 115% × 115%, skala 1/1,15);
+    // po najechaniu kadr wraca do skali 1 – mapa cały czas ma ten sam poziom szczegółów, bez przeskoku kafelków
+    const oddalana = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (oddalana) elMapy.classList.add("mapa--oddalana");
+    const kadr = document.createElement("div");
+    kadr.className = "maplibregl-kadr";
+    elMapy.appendChild(kadr);
+    const dodatek = oddalana ? 0.075 : 0;   // (1,15 − 1) / 2 – margines kadru poza widocznym polem
+    const dW = elMapy.offsetWidth * dodatek, dH = elMapy.offsetHeight * dodatek;
     const mapa = new maplibregl.Map({
-      container: elMapy, style: STYL, attributionControl: false,
+      container: kadr, style: STYL, attributionControl: false,
       minZoom: 11, maxZoom: 19, scrollZoom: false, dragRotate: false, pitchWithRotate: false,
       bounds: (() => { const lng = BIURA.map((b) => b.wsp[1]), lat = BIURA.map((b) => b.wsp[0]);
         return [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]]; })(),
       // telefon/iPad: margines na podpisy adresów (ok. 180 px szerokości), żeby obie pinezki z podpisami mieściły się w kadrze
-      fitBoundsOptions: { padding: window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 } },
+      fitBoundsOptions: { padding: ((p) => ({ top: p.top + dH, bottom: p.bottom + dH, left: p.left + dW, right: p.right + dW }))(
+        window.innerWidth < 1100 ? { top: 80, bottom: 50, left: 112, right: 112 } : { top: 100, bottom: 40, left: 60, right: 60 }) },
     });
     mapa.touchZoomRotate.disableRotation();
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     mapa.addControl(new maplibregl.AttributionControl({ compact: true,
       customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-right");
+
+    // przyciski +/− i "i" nie skalują się razem z mapą – przeniesione do zewnętrznej ramki mapy
+    const sterowanie = kadr.querySelector(".maplibregl-control-container");
+    if (sterowanie) elMapy.appendChild(sterowanie);
 
     // informacja o źródle map od początku zwinięta do przycisku "i"
     const zwinAtrybucje = () => {

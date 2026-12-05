@@ -2903,37 +2903,48 @@ html.anim .omnie__zdjecie.linia.widoczna {
    v95 – kafle usług ze zdjęciami (zanik w dół jak na kaflach bloga),
    białe ikony na samym środku, nazwy usług na dole kafla
    ===================================================================== */
-.kafel__przycisk[aria-controls="opis-cywilne"]      { --zdj: url("../img/uslugi/mediacje.webp"); }
-.kafel__przycisk[aria-controls="opis-spadkowe"]     { --zdj: url("../img/uslugi/spadkowe.webp"); }
-.kafel__przycisk[aria-controls="opis-szkody"]       { --zdj: url("../img/uslugi/szkody.webp"); }
-.kafel__przycisk[aria-controls="opis-przedsiebiorcy"] { --zdj: url("../img/uslugi/przedsiebiorcy.webp?v=2"); }
-.kafel__przycisk[aria-controls="opis-karne"]        { --zdj: url("../img/uslugi/karne.webp"); }
-.kafel__przycisk[aria-controls="opis-rodzinne"]     { --zdj: url("../img/uslugi/rodzinne.webp"); }
-.kafel__przycisk[aria-controls="opis-pracy"]        { --zdj: url("../img/uslugi/praca.webp"); }
-.kafel__przycisk[aria-controls="opis-rzeczowe"]     { --zdj: url("../img/uslugi/rzeczowe.webp"); }
-.kafel__przycisk[aria-controls="opis-dlugi"]        { --zdj: url("../img/uslugi/dlugi.webp"); }
+.kafel__przycisk[aria-controls="opis-cywilne"], #opis-cywilne { --zdj: url("../img/uslugi/mediacje.webp"); }
+.kafel__przycisk[aria-controls="opis-spadkowe"], #opis-spadkowe { --zdj: url("../img/uslugi/spadkowe.webp"); }
+.kafel__przycisk[aria-controls="opis-szkody"], #opis-szkody { --zdj: url("../img/uslugi/szkody.webp"); }
+.kafel__przycisk[aria-controls="opis-przedsiebiorcy"], #opis-przedsiebiorcy { --zdj: url("../img/uslugi/przedsiebiorcy.webp?v=2"); }
+.kafel__przycisk[aria-controls="opis-karne"], #opis-karne { --zdj: url("../img/uslugi/karne.webp"); }
+.kafel__przycisk[aria-controls="opis-rodzinne"], #opis-rodzinne { --zdj: url("../img/uslugi/rodzinne.webp"); }
+.kafel__przycisk[aria-controls="opis-pracy"], #opis-pracy { --zdj: url("../img/uslugi/praca.webp"); }
+.kafel__przycisk[aria-controls="opis-rzeczowe"], #opis-rzeczowe { --zdj: url("../img/uslugi/rzeczowe.webp"); }
+.kafel__przycisk[aria-controls="opis-dlugi"], #opis-dlugi { --zdj: url("../img/uslugi/dlugi.webp"); }
 .kafle .kafel .kafel__przycisk,
 .kafle .kafel .kafel__przycisk:hover,
 .kafle .kafel .kafel__przycisk[aria-expanded="true"] {
+  background: rgb(238,231,220);
+  border-width: 0;                           /* bez ramki – zdjęcie sięga do krawędzi */
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  overflow: hidden; isolation: isolate;      /* Safari: przycięcie skalowanego zdjęcia do zaokrąglonych rogów */
+}
+/* zdjęcie kafla (osobna warstwa – po najechaniu skaluje się od środka) */
+.kafle .kafel__zdjecie {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--zdj) 50% calc(var(--wyzej, 0) * -0.3876cqw) / cover no-repeat;
+  transform-origin: 50% 50%;
+}
+/* zanik w kolor kafla (jak na kaflach bloga) – nad zdjęciem, pod napisem */
+.kafle .kafel__przycisk::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     linear-gradient(to bottom, rgba(238,231,220,0) 18%, rgba(238,231,220,.78) 46%, rgb(238,231,220) 64%),
-    linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)),
-    var(--zdj) 50% calc(var(--wyzej, 0) * -0.3876cqw) / cover no-repeat;
-  background-origin: border-box;            /* zdjęcie także pod przezroczystą ramką – bez jasnych pasków na brzegach */
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  overflow: hidden;
+    rgba(238,231,220,.5);
 }
+.kafle .kafel__nazwa, .kafle .kafel__strzalka { z-index: 2; }
 .kafle .kafel__przycisk { display: block; padding: 0; }
 .kafle .kafel { container-type: inline-size; }
 /* zdjęcia przesunięte wyżej (w px przy kaflu 258 px; na mniejszych kaflach proporcjonalnie) */
-.kafel__przycisk[aria-controls="opis-karne"] { --wyzej: 260; }
+.kafel__przycisk[aria-controls="opis-karne"], #opis-karne { --wyzej: 260; }
 /* Prawo karne: zdjęcie powiększone o połowę */
-.kafle .kafel .kafel__przycisk[aria-controls="opis-karne"] { background-size: auto, auto, 170% auto; }
-.kafel__przycisk[aria-controls="opis-rodzinne"] { --wyzej: 20; }
-.kafel__przycisk[aria-controls="opis-spadkowe"] { --wyzej: 30; }
-.kafel__przycisk[aria-controls="opis-szkody"] { --wyzej: 70; }
-.kafel__przycisk[aria-controls="opis-dlugi"] { --wyzej: 40; }
-.kafel__przycisk[aria-controls="opis-pracy"] { --wyzej: 80; }
+.kafle .kafel__przycisk[aria-controls="opis-karne"] .kafel__zdjecie { background-size: 170% auto; }
+.kafel__przycisk[aria-controls="opis-rodzinne"], #opis-rodzinne { --wyzej: 20; }
+.kafel__przycisk[aria-controls="opis-spadkowe"], #opis-spadkowe { --wyzej: 30; }
+.kafel__przycisk[aria-controls="opis-szkody"], #opis-szkody { --wyzej: 70; }
+.kafel__przycisk[aria-controls="opis-dlugi"], #opis-dlugi { --wyzej: 40; }
+.kafel__przycisk[aria-controls="opis-pracy"], #opis-pracy { --wyzej: 80; }
 /* ikona na samym środku kafla */
 .kafle .ikona {
   position: absolute; left: 50%; top: 50%; margin: 0;
@@ -2979,4 +2990,245 @@ html.anim .omnie__zdjecie.linia.widoczna {
 }
 /* kafle usług: ikony ukryte (zostają w kodzie – do przywrócenia usunięciem tej reguły) */
 .kafle .ikona { display: none; }
-/* wersja 106 */
+/* =====================================================================
+   v107 – otwieranie okienka usługi (iPad i większe ekrany)
+   ===================================================================== */
+/* biała strzałka w prawym górnym rogu kafla (10 px od krawędzi) zamiast napisu "Kliknij, żeby przeczytać więcej" */
+.kafle .kafel__strzalka {
+  display: none;
+  position: absolute; top: calc(20 * var(--u)); right: calc(20 * var(--u));
+  width: calc(22 * var(--u)); height: calc(19.5 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.2 4.2 17.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
+  pointer-events: none;
+}
+.kafle .kafel__przycisk::after { content: none !important; }
+@media (min-width: 640px) {
+  .kafle .kafel__strzalka { display: block; }
+}
+/* myszka: strzałka pojawia się po powiększeniu kafla, znika po kliknięciu */
+@media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+  .kafle .kafel__strzalka { opacity: 0; transition: opacity .3s ease;
+    top: calc(20 * 258 / 278 * var(--u)); right: calc(20 * 258 / 278 * var(--u)); }   /* po powiększeniu kafla dokładnie 20 px od krawędzi */
+  .kafel--powiekszony .kafel__strzalka { opacity: 1; transition: opacity .35s ease-in-out; }   /* razem z powiększaniem kafla */
+  .kafel--kliknieto .kafel__strzalka, .kafel--otwarty .kafel__strzalka { opacity: 0; transition: opacity .3s ease; }
+  /* zdjęcie skaluje się od środka o 15% w tym samym tempie co kafel */
+  .kafle .kafel__zdjecie { transition: transform .35s ease-in-out; }
+  .kafel--powiekszony .kafel__zdjecie { transform: scale(1.15); }
+  /* po zakończeniu powiększania: 2× większe zaokrąglenie rogów */
+  /* zaokrąglenie rośnie razem z powiększaniem kafla – ten sam czas i ta sama krzywa */
+  .kafle .kafel__przycisk { transition: background-color .3s ease, box-shadow .35s ease-in-out, transform .35s ease-in-out, border-radius .35s ease-in-out; }
+  .kafel--powiekszony .kafel__przycisk { border-radius: calc(20 * var(--u)); }
+  /* okienko przejmuje to samo zaokrąglenie (kafel jest powiększony 278/258 – zaokrąglenie widoczne tyle samo) */
+  .kafel--powiekszony .opis { border-radius: calc(20 * 278 / 258 * var(--u)); }
+}
+/* okienko: zdjęcie z kafla jak okładka wpisu na blogu – zdjęcie u góry (490 px, 50% nakładki koloru),
+   od 220 px jasny zanik (85% przy 370 px, pełny kolor od 450 px); tytuł niżej (181 px od góry), tekst od ok. 280 px */
+@media (min-width: 1100px) {
+  .kafle .opis, .kafle .opis--dol {
+    background:
+      linear-gradient(to bottom, rgba(247,243,236,0) calc(220 * var(--u)), rgba(247,243,236,.85) calc(370 * var(--u)), var(--tlo-jasne) calc(450 * var(--u))),
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% calc(490 * var(--u)) no-repeat,
+      var(--zdj-okno) 50% 0 / 100% auto no-repeat,
+      var(--tlo-jasne);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .kafle .opis__tresc::before { margin-top: calc(131 * var(--u)); margin-bottom: calc(56 * var(--u)); }
+}
+/* iPad pionowo (okienko na środku ekranu): to samo w proporcjach wpisu bloga na mniejszym ekranie */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .kafle .opis, .kafle .opis--dol {
+    background:
+      linear-gradient(to bottom, rgba(247,243,236,0) 150px, rgba(247,243,236,.85) 270px, var(--tlo-jasne) 340px),
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 340px no-repeat,
+      var(--zdj-okno) 50% 0 / 100% auto no-repeat,
+      var(--tlo-jasne);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .kafle .opis__tresc::before { margin-top: 110px; margin-bottom: 36px; }
+}
+/* =====================================================================
+   v108 – okienko usługi kwadratowe, × w prawym górnym rogu
+   ===================================================================== */
+/* zdjęcie w okienku: Prawo karne powiększone tak jak na kaflu */
+/* zdjęcia okienek: osobne pliki w wysokiej rozdzielczości, wycięte z oryginałów już z przesunięciem
+   i powiększeniem z kafla (kadr 770 × 480 px okienka, 2× dla ekranów Retina) */
+#opis-cywilne { --zdj-okno: url("../img/uslugi/okno-mediacje.webp"); }
+#opis-spadkowe { --zdj-okno: url("../img/uslugi/okno-spadkowe.webp"); }
+#opis-szkody { --zdj-okno: url("../img/uslugi/okno-szkody.webp"); }
+#opis-przedsiebiorcy { --zdj-okno: url("../img/uslugi/okno-przedsiebiorcy.webp"); }
+#opis-karne { --zdj-okno: url("../img/uslugi/okno-karne.webp"); }
+#opis-rodzinne { --zdj-okno: url("../img/uslugi/okno-rodzinne.webp"); }
+#opis-pracy { --zdj-okno: url("../img/uslugi/okno-praca.webp"); }
+#opis-rzeczowe { --zdj-okno: url("../img/uslugi/okno-rzeczowe.webp"); }
+#opis-dlugi { --zdj-okno: url("../img/uslugi/okno-dlugi.webp"); }
+/* komputer / iPad poziomo: okienko 770 × 770, wystaje tyle samo nad kafle i pod nie ((770 − 540) / 2 = 115) */
+@media (min-width: 1100px) {
+  .kafle .kafel .opis { height: calc(770 * var(--u)); max-height: none; top: calc(-115 * var(--u)); bottom: auto; }
+  .kafle .kafel .opis--dol { top: auto; bottom: calc(-115 * var(--u)); }
+}
+/* × – biały, wielkości strzałki z kafla, 50 px od krawędzi okienka */
+@media (min-width: 640px) {
+  .kafle .opis__zamknij {
+    display: block; position: absolute; z-index: 3;
+    top: calc(50 * var(--u)); right: calc(50 * var(--u));
+    width: calc(19.5 * var(--u)); height: calc(19.5 * var(--u));
+    margin: 0; padding: 0; border: 0;
+    font-size: 0; color: transparent; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4.2 4.2 15.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
+  }
+  .kafle .opis__zamknij::before { content: ""; position: absolute; inset: -14px; }   /* większe pole do kliknięcia */
+  .kafle .opis__zamknij + * { margin-top: 0; }
+}
+/* =====================================================================
+   v109
+   ===================================================================== */
+/* okienko usługi: marginesy tekstu takie jak odstęp × od krawędzi (50 px) */
+@media (min-width: 640px) {
+  .kafle .opis, .kafle .opis--dol { padding: calc(50 * var(--u)); }
+  .kafle .opis__tresc { margin-right: 0; padding-right: 0; }
+}
+/* kafel: bez jasnej obwódki przy powiększaniu – pod zdjęciem nie ma już jasnego tła,
+   które prześwitywało na wygładzonych krawędziach skalowanej warstwy */
+.kafle .kafel .kafel__przycisk,
+.kafle .kafel .kafel__przycisk:hover,
+.kafle .kafel .kafel__przycisk[aria-expanded="true"] { background: transparent; outline: 0; }
+.kafle .kafel__zdjecie { inset: -1px; backface-visibility: hidden; }
+/* dane kontaktowe w rogu ekranu: znikają, gdy powiększony kafel na nie nachodzi */
+.kontakt > * { transition: opacity .35s ease-in-out; }
+.kontakt.kontakt--pod-kaflem > * { opacity: 0 !important; }
+/* tel. i e-mail: ta sama biała obwódka co przy adresach biur */
+.info a[href^="tel:"], .info a[href^="mailto:"] {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.info a[href^="tel:"]:hover, .info a[href^="tel:"]:focus-visible,
+.info a[href^="mailto:"]:hover, .info a[href^="mailto:"]:focus-visible { border-color: #fff; text-decoration: none; }
+/* telefon: obwódka przycisków menu taka sama jak przy adresach (1 px, pełne zaokrąglenie) */
+@media (max-width: 1099px) {
+  .naglowek .menu a::before, .naglowek:not(.naglowek--pasek) .menu a::before { border-width: 1px; border-radius: 999px; inset: -1px -8px; }
+  .menu a { -webkit-tap-highlight-color: transparent; }
+  .menu a:focus { outline: none; }
+}
+/* mapa: po najechaniu zaokrąglenie rośnie o tyle co na kaflach (+10 px), ten sam czas i krzywa */
+@media (hover: hover) and (pointer: fine) {
+  .mapa { transition: border-radius .35s ease-in-out; }
+  .mapa:hover { border-radius: calc(18 * var(--u)); }
+}
+/* okienko usługi: pasek przewijania dokładnie w połowie odstępu między prawą krawędzią okienka a × (25 px od krawędzi);
+   tekst dalej 50 px od krawędzi */
+@media (min-width: 640px) {
+  .kafle .opis__tresc { margin-right: calc(-25 * var(--u) - 3px); padding-right: calc(25 * var(--u) - 3px); }
+  .kafle .opis__tresc::-webkit-scrollbar { width: 6px; }
+}
+/* =====================================================================
+   v111
+   ===================================================================== */
+/* zwężanie okna: zanim zabraknie miejsca na kafle obok siebie, dochodzi trzeci rząd –
+   iPad pionowo i szerokości pośrednie: 3 kolumny (3 × 3) zamiast 2 dużych */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .kafle { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .kafle .kafel__nazwa { font-size: clamp(17px, 2.6vw, 25.5px); left: 12px; right: 12px; bottom: 16px; }
+  .kafle .kafel__strzalka { top: 14px; right: 14px; width: 18px; height: 16px; }
+}
+/* telefon: okienko usługi tak jak na większych ekranach – zdjęcie z kafla u góry, tytuł niżej, × w rogu;
+   wszystkie odległości w proporcji do okienka 770 px (W = szerokość okienka) */
+@media (max-width: 639px) {
+  .kafle .opis, .kafle .opis--dol {
+    --W: calc(100vw - 40px);
+    padding: calc(var(--W) * 50 / 770 + 4px);
+    background:
+      linear-gradient(to bottom, rgba(247,243,236,0) 28.6%, rgba(247,243,236,.85) 48%, var(--tlo-jasne) 58.4%),
+      linear-gradient(rgba(238,231,220,.5), rgba(238,231,220,.5)) top / 100% 63.6% no-repeat,
+      var(--zdj-okno) 50% 0 / 100% auto no-repeat,
+      var(--tlo-jasne);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .kafle .opis__tresc::before { margin: calc(var(--W) * 131 / 770 - 4px) 0 calc(var(--W) * 40 / 770); }
+  .kafle .opis__zamknij {
+    display: block; position: absolute; z-index: 3;
+    top: calc(var(--W) * 50 / 770 + 4px); right: calc(var(--W) * 50 / 770 + 4px);
+    width: 16px; height: 16px; margin: 0; padding: 0; border: 0;
+    font-size: 0; color: transparent; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4.2 4.2 15.6 15.6' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 1px 4px rgba(71, 54, 42, .45));
+  }
+  .kafle .opis__zamknij::before { content: ""; position: absolute; inset: -14px; }
+  .kafle .opis__zamknij + * { margin-top: 0; }
+  .kafle .opis__tresc { margin-right: -10px; padding-right: 10px; }
+}
+/* tel. i e-mail: obwódka obejmuje całą linijkę razem z "tel:" / "e-mail:" (tekst przeniesiony do linku) */
+/* =====================================================================
+   v112
+   ===================================================================== */
+/* iPad pionowo i węższe okna: nazwy usług na kaflach tej samej wielkości co na telefonie */
+@media (max-width: 1099px) {
+  .kafle .kafel__nazwa { font-size: 17px; line-height: 1.2; }
+}
+/* więcej układów kafli przy zwężaniu okna (kafel zawsze ok. 140–205 px):
+   ≥ 1100: 5 w rzędzie · 900–1099: 4 · 520–899: 3 · < 520: 2 */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .kafle {
+    grid-template-columns: repeat(4, 1fr); gap: 14px;
+    width: min(calc(100vw - 80px), 860px);
+    margin-left: calc((600px - min(calc(100vw - 80px), 860px)) / 2);   /* wyśrodkowane względem kolumny 600 px */
+  }
+}
+@media (min-width: 520px) and (max-width: 639px) {
+  .kafle { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+@media (min-width: 520px) and (max-width: 1099px) {
+  .kafle .kafel__nazwa { left: 10px; right: 10px; bottom: 14px; }
+  .kafle .kafel__strzalka { top: 12px; right: 12px; width: 16px; height: 14px; }
+}
+/* mapa (myszka): kadr z mapą 115% ramki, pomniejszony do 1/1,15 = mapa oddalona o 15%;
+   po najechaniu skala 1 – przybliżenie przez 2 s z bardzo delikatnym wyhamowaniem; mapa nie zmienia poziomu szczegółów */
+.mapa .maplibregl-kadr { position: absolute; inset: 0; }
+.mapa--oddalana .maplibregl-kadr {
+  inset: -7.5%;
+  transform: scale(calc(1 / 1.15));
+  transition: transform 2s cubic-bezier(0.3, 0.05, 0.05, 1);
+}
+.mapa--oddalana:hover .maplibregl-kadr { transform: scale(1); }
+.mapa > .maplibregl-control-container { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mapa > .maplibregl-control-container .maplibregl-ctrl { pointer-events: auto; }
+.mapa.mapa--aktywna::after { content: none; }      /* MapLibre siedzi teraz w kadrze – bez dawnej nakładki na ramce */
+.mapa.mapa--aktywna { background: #fff; font-family: var(--bezszeryf); }
+/* =====================================================================
+   v113
+   ===================================================================== */
+/* mapa: napis "Kraków centrum" w prawym górnym rogu – biały podlew wielkości obwódki adresów (pełne zaokrąglenie,
+   odstęp 8 px), ta sama czcionka co adresy */
+.mapa__etykieta {
+  position: absolute; z-index: 3; top: 10px; right: 10px;
+  padding: 2.5px 16px; border-radius: 999px;     /* podlew 2× większy niż obwódka adresów */
+  background: #fff; color: var(--tekst);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-family: var(--bezszeryf); font-size: max(14px, calc(18 * var(--f))); line-height: 1.3; letter-spacing: -0.007em;
+  white-space: nowrap; pointer-events: none;
+}
+@media (max-width: 1099px) { .mapa__etykieta { font-size: 15px; letter-spacing: .01em; } }
+/* rozmycie i gradient pod danymi kontaktowymi: granica przesunięta o 50 px w górę i w lewo
+   (wzdłuż kierunku gradientu 150°: 50 · (sin 150° + |cos 150°|) ≈ 68 px); gradient koloru wydłużony o tyle samo */
+@media (min-width: 1100px) {
+  .gradient-kontakt {
+    /* + kolejne 50 px w górę (pionowo: 50 · |cos 150°| ≈ 43 px wzdłuż gradientu) – cały gradient i rozmycie */
+    background: linear-gradient(150.07deg, rgba(238,231,220,0) calc(66% - 111.6 * var(--u)), rgba(238,231,220,.96) calc(93.3% - 43.3 * var(--u)));
+    -webkit-mask-image: linear-gradient(150.07deg, transparent calc(66% - 111.6 * var(--u)), #000 calc(93.3% - 111.6 * var(--u)));
+            mask-image: linear-gradient(150.07deg, transparent calc(66% - 111.6 * var(--u)), #000 calc(93.3% - 111.6 * var(--u)));
+    -webkit-backdrop-filter: blur(60px); backdrop-filter: blur(60px);   /* rozmycie 2× mocniejsze (30 → 60 px) */
+  }
+}
+/* dane kontaktowe w rogu: tel. i e-mail z białą obwódką po najechaniu, jak w sekcji kontaktu (cała linijka) */
+.kontakt__duzy a, .kontakt__maly a {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.kontakt__duzy a:hover, .kontakt__duzy a:focus-visible,
+.kontakt__maly a:hover, .kontakt__maly a:focus-visible { border-color: #fff; text-decoration: none; }
+/* dane kontaktowe w rogu: powiększanie jak Dock w macOS (skrypt ustawia transform; tu tylko płynność) */
+/* powiększanie i powrót: 0,5 s, ease-in-out */
+.kontakt__jezyk, .kontakt__godziny, .kontakt__maly a { transform-origin: right center; transition: transform .5s ease-in-out; }
+.kontakt__maly a { display: inline-block; }
+/* wersja 116 */
