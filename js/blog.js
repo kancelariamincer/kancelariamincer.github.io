@@ -1,4 +1,4 @@
-/* wersja 65 */
+/* wersja 132 */
 /* =========================================================
    Blog kancelarii
    1. Pasek menu przy przewijaniu (jak na stronie głównej)
@@ -115,6 +115,13 @@
     pole.value = tagAktywny || "";
     filtruj();
   }));
+  // link z podstrony usługi: blog/?tag=… od razu filtruje wpisy po słowie kluczowym
+  try {
+    const q = new URLSearchParams(location.search).get("tag");
+    if (q && karty.some((k) => (k.dataset.tagi || "").split("|").includes(q))) {
+      tagAktywny = q; pole.value = q; filtruj();
+    }
+  } catch (e) {}
 
   function przewinDo(el) {
     const y = el.getBoundingClientRect().top + window.scrollY - 40;

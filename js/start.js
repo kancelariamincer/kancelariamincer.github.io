@@ -28,6 +28,7 @@
   // przejścia między stronami (View Transitions): tylko blog → kancelaria = przesunięcie w lewo
   window.addEventListener("pagereveal", function (e) {
     if (!e.viewTransition) return;
+    ["ready", "finished", "updateCallbackDone"].forEach(function (k) { var o = e.viewTransition[k]; if (o && o.catch) o.catch(function () {}); });
     var od = "";
     try { od = navigation.activation && navigation.activation.from ? new URL(navigation.activation.from.url).pathname : ""; } catch (x) {}
     var naBlogu = /\/blog\//.test(location.pathname), zBlogu = /\/blog\//.test(od);

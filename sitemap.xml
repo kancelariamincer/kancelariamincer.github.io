@@ -176,4 +176,148 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/privacy-policy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/polityka-prywatnosci.html"/>
   </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/mediacje-i-ugody/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/mediacje-i-ugody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/mediation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/mediacje-i-ugody/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/mediation/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/mediacje-i-ugody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/mediation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/mediacje-i-ugody/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/prawo-spadkowe/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-spadkowe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/inheritance-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-spadkowe/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/inheritance-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-spadkowe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/inheritance-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-spadkowe/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/odszkodowania/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/odszkodowania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/personal-injury/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/odszkodowania/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/personal-injury/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/odszkodowania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/personal-injury/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/odszkodowania/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/obsluga-przedsiebiorcow/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/obsluga-przedsiebiorcow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/business-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/obsluga-przedsiebiorcow/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/business-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/obsluga-przedsiebiorcow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/business-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/obsluga-przedsiebiorcow/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/prawo-karne/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-karne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/criminal-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-karne/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/criminal-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-karne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/criminal-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-karne/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/prawo-rodzinne/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-rodzinne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/family-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-rodzinne/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/family-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-rodzinne/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/family-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-rodzinne/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/prawo-pracy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-pracy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/employment-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-pracy/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/employment-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-pracy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/employment-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-pracy/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/prawo-rzeczowe/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-rzeczowe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/property-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-rzeczowe/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/property-law/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/prawo-rzeczowe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/property-law/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/prawo-rzeczowe/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/odzyskiwanie-dlugow/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/odzyskiwanie-dlugow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/debt-recovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/odzyskiwanie-dlugow/"/>
+  </url>
+  <url>
+    <loc>https://www.adwokat-mincer.com/en/debt-recovery/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.adwokat-mincer.com/odzyskiwanie-dlugow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.adwokat-mincer.com/en/debt-recovery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.adwokat-mincer.com/odzyskiwanie-dlugow/"/>
+  </url>
 </urlset>

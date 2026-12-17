@@ -1,4 +1,4 @@
-/* wersja 71 */
+/* wersja 133 */
 /* =========================================================
    Kancelaria Adwokacka – skrypty strony
    1. Dane kontaktowe i gradient przy przewijaniu
@@ -605,6 +605,17 @@
   let zamykanieDo = 0;                 // do kiedy trwa zamykanie poprzedniego okienka (kolejkowanie)
   const zHoverDuzy = () => window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)").matches;
 
+  // „pokaż więcej” – na wysokości × i 10 px na lewo od niego (× ma różne położenie zależnie od szerokości ekranu)
+  function ustawWiecej(opis) {
+    const w = opis.querySelector(".opis__wiecej"), x = opis.querySelector(".opis__zamknij");
+    if (!w || !x) return;
+    if (x.offsetParent) {
+      w.style.top = (x.offsetTop + x.offsetHeight / 2 - 10) + "px";
+      w.style.right = (opis.clientWidth - x.offsetLeft + 10) + "px";
+    } else { w.style.top = "12px"; w.style.right = "12px"; }
+  }
+  window.addEventListener("resize", () => { const o = document.querySelector(".kafle .opis:not([hidden])"); if (o) ustawWiecej(o); });
+
   function otworzOpis(i) {
     const kafel = kafle[i];
     const przycisk = kafel.querySelector(".kafel__przycisk");
@@ -625,6 +636,7 @@
     opis.style.setProperty("--opis-x", (xLewy + (xPrawy - xLewy) * kol / 4).toFixed(2));
     opis.classList.toggle("opis--dol", rzad > 0);
     opis.hidden = false;
+    ustawWiecej(opis);
     const tresc = opis.querySelector(".opis__tresc");
     tresc.scrollTop = 0;
     zanikOpisu(tresc);
