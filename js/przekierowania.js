@@ -1,9 +1,10 @@
-/* Przekierowania ze starych adresów strony na Wix, które zawierają polskie znaki
-   (nie da się ich bezpiecznie wgrać jako folderów przez przeglądarkę – obsługuje je strona 404). */
+/* Przekierowania ze starych adresów strony na Wix z polskimi znakami.
+   Główna obsługa: foldery o tych samych nazwach (/post/…/, /obsługa-przedsiębiorców/) z natychmiastowym przekierowaniem.
+   Ten skrypt na stronie 404 zostaje jako zapas (np. dla nietypowo zakodowanych adresów). */
 (function () {
   var mapa = {
-    "/obsługa-przedsiębiorców": "/#specjalizacje",
-    "/kopia-obsługa-przedsiębiorców": "/#specjalizacje",
+    "/obsługa-przedsiębiorców": "/obsluga-przedsiebiorcow/",
+    "/kopia-obsługa-przedsiębiorców": "/obsluga-przedsiebiorcow/",
     "/post/zachowek-kiedy-przysługuje-i-jak-skutecznie-go-dochodzić": "/blog/zachowek-kiedy-przysluguje.html",
     "/post/jak-napisać-testament-w-polsce-rodzaje-testamentów-i-ich-znaczenie": "/blog/jak-napisac-testament.html",
     "/post/rozdzielność-majątkowa-możliwości-procedury-i-wymogi-prawne": "/blog/rozdzielnosc-majatkowa.html",
