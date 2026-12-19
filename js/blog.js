@@ -1,4 +1,4 @@
-/* wersja 132 */
+/* wersja 134 */
 /* =========================================================
    Blog kancelarii
    1. Pasek menu przy przewijaniu (jak na stronie głównej)
@@ -84,6 +84,7 @@
     lista.slice((strona - 1) * NA_STRONE, strona * NA_STRONE).forEach((k) => { k.hidden = false; });
     brak.hidden = lista.length > 0;
     stronyEl.innerHTML = "";
+    rysujDol(ileStron);
     if (ileStron > 1) {
       for (let i = 1; i <= ileStron; i++) {
         const b = document.createElement("button");
@@ -100,6 +101,32 @@
         stronyEl.appendChild(b);
       }
     }
+  }
+
+  // Wyraźna nawigacja pod kafelkami: „← Poprzednia  1  2  Następna →”
+  function rysujDol(ileStron) {
+    const en = document.documentElement.lang === "en";
+    let dol = obszar.querySelector(".zj-strony");
+    if (!dol) {
+      dol = document.createElement("nav");
+      dol.className = "zj-strony";
+      obszar.querySelector(".blog-karty").after(dol);
+    }
+    dol.setAttribute("aria-label", en ? "Blog pages" : "Strony bloga");
+    dol.innerHTML = "";
+    dol.hidden = ileStron < 2;
+    if (ileStron < 2) return;
+    const przycisk = (tekst, cel, etykieta, biezacy) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = tekst;
+      if (etykieta) b.setAttribute("aria-label", etykieta);
+      if (biezacy) b.setAttribute("aria-current", "page");
+      b.addEventListener("click", () => { strona = cel; zamknij(false); pokazKarty(); przewinDo(obszar); });
+      dol.appendChild(b);
+    };
+    if (strona > 1) przycisk(en ? "← Previous" : "← Poprzednia", strona - 1, null, false);
+    for (let i = 1; i <= ileStron; i++) przycisk(String(i), i, (en ? "Page " : "Strona ") + i, i === strona);
+    if (strona < ileStron) przycisk(en ? "Next →" : "Następna →", strona + 1, null, false);
   }
 
   function filtruj() {
@@ -649,7 +676,7 @@
   const ATRYBUTY = ["href", "src", "alt", "title", "aria-label", "placeholder", "lang", "hreflang", "aria-current",
                     "data-tekst", "data-tagi", "data-szukaj", "datetime", "data-tytul"];
   // porównujemy układ (znaczniki), bez klas dodawanych w trakcie działania strony (widoczna, aktywny…)
-  const DYNAMICZNE = ".zj-stary, .zj-nowy, .karta__slowo, .karta__litera, .blog-strony button";
+  const DYNAMICZNE = ".zj-stary, .zj-nowy, .karta__slowo, .karta__litera, .blog-strony button, .zj-strony";
   const sygnatura = (el) => [el, ...el.querySelectorAll("*")].filter((x) => !x.matches(DYNAMICZNE) && !x.closest(".zj-stary")).map((x) => (x.matches(".blog-tytul") ? "TYTUL" : x.tagName)).join("|");   // h1 na liście, p na stronie wpisu
   function kopiujAtrybuty(a, b) {
     const ea = [a, ...a.querySelectorAll("*")], eb = [b, ...b.querySelectorAll("*")];

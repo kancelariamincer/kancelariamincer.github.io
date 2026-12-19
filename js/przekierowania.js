@@ -12,6 +12,8 @@
     "/post/nabycie-spadku-po-zmarłym-członku-rodziny-terminy-procedura-i-skutki-prawne": "/blog/nabycie-spadku.html",
     "/post/testament-w-polskim-prawie-rodzaje-warunki-ważności-i-możliwość-podważenia": "/blog/testament-w-polskim-prawie.html",
     "/post/sprawy-spadkowe-dlaczego-warto-zająć-się-nimi-na-bieżąco": "/blog/sprawy-spadkowe-na-biezaco.html",
+    "/post/możliwości-sądowego-uregulowania-kontaktów-z-dzieckiem-oraz-ustalenia-opieki-naprzemiennej": "/blog/kontakty-z-dzieckiem.html",
+    "/post/obowiązek-alimentacyjny-w-polskim-prawie-kto-i-na-jakich-zasadach-może-domagać-się-alimentów": "/blog/obowiazek-alimentacyjny.html",
     "/blog": "/blog/"
   };
   var sciezka;
