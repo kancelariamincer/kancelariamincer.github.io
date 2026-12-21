@@ -28,7 +28,7 @@
   <meta name="description" content="Prowadzimy sprawy rodzinne z dbałością o interes klienta i dzieci: rozwody i separacje, alimenty, władzę rodzicielską i kontakty, a także sprawy majątkowe…">
   <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=136">
+  <link rel="stylesheet" href="/css/style.css?v=146">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,7 +82,7 @@
     </a>
     <nav class="menu" aria-label="Menu główne">
       <a class="linia" href="/#kancelaria" data-tekst="KANCELARIA">KANCELARIA</a>
-      <a class="linia" href="/#specjalizacje" data-tekst="SPECJALIZACJE">SPECJALIZACJE</a>
+      <a class="linia" href="/#specjalizacje" data-tekst="SPECJALIZACJE" aria-current="true">SPECJALIZACJE</a>
       <a class="linia" href="/#kontakt" data-tekst="KONTAKT">KONTAKT</a>
       <a class="linia" href="/blog/" data-tekst="BLOG">BLOG</a>
     </nav>
@@ -92,12 +92,22 @@
     </span>
   </header>
 
+  <nav class="usluga__podmenu" aria-label="Specjalizacje">
+    <ul>
+      <li><a href="/mediacje-i-ugody/">Mediacje i ugody</a></li>
+      <li><a href="/prawo-spadkowe/">Prawo spadkowe</a></li>
+      <li><a href="/odszkodowania/">Szkody osobowe</a></li>
+      <li><a href="/obsluga-przedsiebiorcow/">Obsługa przedsiębiorców</a></li>
+      <li><a href="/prawo-karne/">Prawo karne</a></li>
+      <li><a href="/prawo-rodzinne/" aria-current="page">Prawo rodzinne</a></li>
+      <li><a href="/prawo-pracy/">Prawo pracy</a></li>
+      <li><a href="/prawo-rzeczowe/">Prawo rzeczowe</a></li>
+      <li><a href="/odzyskiwanie-dlugow/">Odzyskiwanie długów</a></li>
+    </ul>
+  </nav>
+
   <main class="usluga__uklad">
     <article class="usluga__tresc">
-      <nav class="usluga__okruchy" aria-label="Ścieżka">
-        <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
-        <a href="/#specjalizacje">Specjalizacje</a>
-      </nav>
       <h1 class="naglowek-sekcji usluga__tytul">Prawo rodzinne</h1>
       <p class="tekst usluga__akapit usluga__lead">Prowadzimy sprawy rodzinne z dbałością o interes klienta i dzieci: rozwody i separacje, alimenty, władzę rodzicielską i kontakty, a także sprawy majątkowe małżonków.</p>
       <h2 class="usluga__podtytul">Zakres pomocy</h2>
@@ -128,20 +138,20 @@
         <li><a class="linia" href="/blog/podzial-nieruchomosci-po-spadku-lub-rozwodzie.html">Podział nieruchomości po spadku lub rozwodzie – jaką drogę wybrać?</a></li>
         <li class="usluga__wszystkie"><a class="linia" href="/blog/">Wszystkie wpisy na blogu →</a></li>
       </ul>
-      <h2 class="usluga__podtytul">Konsultacja</h2>
-      <p class="tekst usluga__akapit">Zapraszamy do kontaktu w dni robocze w godzinach 9:00–17:00: tel. <a href="tel:+48780147406">+48 780 147 406</a>, e-mail <a href="mailto:kancelaria@adwokat-mincer.com">kancelaria@adwokat-mincer.com</a>. Kancelaria mieści się w Krakowie, przy ul. Św. Anny 9.</p>
-      <h2 class="usluga__podtytul">Inne specjalizacje</h2>
-      <ul class="usluga__inne">
-        <li><a href="/mediacje-i-ugody/">Mediacje i ugody</a></li>
-        <li><a href="/prawo-spadkowe/">Prawo spadkowe</a></li>
-        <li><a href="/odszkodowania/">Szkody osobowe i odszkodowania</a></li>
-        <li><a href="/obsluga-przedsiebiorcow/">Obsługa przedsiębiorców</a></li>
-        <li><a href="/prawo-karne/">Prawo karne</a></li>
-        <li><a href="/prawo-pracy/">Prawo pracy</a></li>
-        <li><a href="/prawo-rzeczowe/">Prawo rzeczowe</a></li>
-        <li><a href="/odzyskiwanie-dlugow/">Odzyskiwanie długów</a></li>
-      </ul>
+      <h2 class="usluga__podtytul">Kontakt</h2>
+      <div class="usluga__kontakt tekst">
+        <p class="usluga__blok"><span>Dwie lokalizacje:</span><br>
+          <a class="adres" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20%C5%9Awi%C4%99tej%20Anny%209%2C%20Krak%C3%B3w">ul. Świętej Anny 9, Kraków</a><br>
+          <a class="adres" href="https://www.google.com/maps/search/?api=1&amp;query=ul.%20Urz%C4%99dnicza%2020%2C%20Krak%C3%B3w">ul. Urzędnicza 20/8, Kraków</a></p>
+        <p class="usluga__blok"><span>Czynne:</span><br>poniedziałek — piątek<br>od 9:00 — 17:00</p>
+        <p class="usluga__blok usluga__blok--szeroki"><a href="tel:+48780147406">tel: +48 780 147 406</a><br>
+          <a href="mailto:kancelaria@adwokat-mincer.com">e-mail: kancelaria@adwokat-mincer.com</a></p>
+      </div>
     </article>
+    <nav class="usluga__strzalki" aria-label="Specjalizacje">
+      <a class="usluga__strzalka usluga__strzalka--lewo" href="/prawo-karne/" rel="prev" aria-label="Poprzednia specjalizacja: Prawo karne"><span class="usluga__strzalka-kolo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="usluga__strzalka-nazwa">Prawo karne</span></a>
+      <a class="usluga__strzalka usluga__strzalka--prawo" href="/prawo-pracy/" rel="next" aria-label="Następna specjalizacja: Prawo pracy"><span class="usluga__strzalka-nazwa">Prawo pracy</span><span class="usluga__strzalka-kolo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </nav>
     <img class="usluga__zdjecie" src="/img/uslugi/rodzinne-podstrona.webp?v=2" width="1540" height="1540" alt="">
   </main>
 
@@ -179,7 +189,7 @@
     </div>
   </section>
   <script src="/js/zgody.js?v=85"></script>
-  <script src="/js/usluga.js?v=135"></script>
-  <script src="/js/dok.js?v=135"></script>
+  <script src="/js/usluga.js?v=146"></script>
+  <script src="/js/dok.js?v=146"></script>
 </body>
 </html>

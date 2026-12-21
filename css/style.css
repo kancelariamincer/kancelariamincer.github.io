@@ -3381,7 +3381,7 @@ html.kontakt-pod-kaflem .gradient-kontakt { opacity: 0 !important; }
 /* wersja 131 */
 
 /* ===== Podstrony usług (/prawo-karne/ itd.) – układ jak „O mnie”: tekst w kolumnach 2–5, zdjęcie 874–1549 ===== */
-body.usluga { min-height: 0; }
+body.usluga { min-height: 0; display: flow-root; }
 .usluga__uklad {
   display: grid;
   grid-template-columns: calc(635 * var(--u)) calc(675 * var(--u));
@@ -3391,7 +3391,7 @@ body.usluga { min-height: 0; }
   padding: calc(197 * var(--u)) 0 calc(200 * var(--u));
 }
 .usluga__tresc { min-width: 0; }
-.usluga__okruchy {
+/* (okruchy usunięte) */ .usluga__okruchy-stare {
   font-size: max(12px, calc(14 * var(--f))); line-height: 1.4; letter-spacing: .02em;
   margin-bottom: calc(28 * var(--f)); opacity: .7;
 }
@@ -3517,3 +3517,234 @@ body.usluga .blog-stopka { text-shadow: none; }
 .blog-strony button:hover, .blog-strony button:focus-visible { background: var(--bez); }
 .blog-strony button[aria-current="page"] { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--tekst); }
 /* wersja 136 */
+
+/* ===== Podstrony usług: punktory, linki do bloga jak na stronie głównej, kontakt pogrupowany jak „Nasze biura” ===== */
+.usluga__zakres { list-style: none; padding-left: 0; }
+.usluga__zakres li { position: relative; padding-left: 1.4em; }
+.usluga__zakres li::before {
+  content: ""; position: absolute; left: .15em; top: calc(.5lh - 3.5px);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--braz); opacity: .85;
+}
+@supports not (top: 1lh) { .usluga__zakres li::before { top: .62em; } }
+
+/* linki do wpisów: biała obwódka wokół całego linku po najechaniu (jak linki do bloga w stopce strony głównej) */
+.usluga__wpisy a {
+  display: inline-block; text-decoration: none;
+  border: 1px solid transparent; border-radius: calc(8 * var(--u));
+  padding: 4px 10px; margin: -4px -10px;
+  -webkit-box-decoration-break: slice; box-decoration-break: slice;
+  transition: border-color .25s ease;
+}
+.usluga__wpisy a:hover, .usluga__wpisy a:focus-visible { border-color: #fff; text-decoration: none; }
+.usluga__wpisy a:focus-visible { outline: none; }
+.usluga__wpisy li + li { margin-top: calc(16 * var(--f)); }
+/* tagi i inne specjalizacje: pastylki z białą obwódką po najechaniu, jak przyciski na stronie głównej */
+.usluga__tagi a, .usluga__inne a { border-color: rgba(42, 37, 32, .25); background: transparent; }
+.usluga__tagi a:hover, .usluga__inne a:hover,
+.usluga__tagi a:focus-visible, .usluga__inne a:focus-visible { border-color: #fff; background: transparent; outline: none; }
+
+/* kontakt: trzy grupy jak w sekcji „Nasze biura na mapie Krakowa” */
+.usluga__kontakt {
+  display: grid; grid-template-columns: auto auto; justify-content: start;
+  column-gap: calc(60 * var(--u)); row-gap: calc(20 * var(--f));
+}
+.usluga__blok { margin: 0; }
+.usluga__blok--szeroki { grid-column: 1 / -1; }
+.usluga__kontakt a {
+  text-decoration: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 0 8px; margin: 0 -8px; transition: border-color .25s ease;
+}
+.usluga__kontakt a:hover, .usluga__kontakt a:focus-visible { border-color: #fff; outline: none; }
+@media (max-width: 1099px) {
+  .usluga__kontakt { grid-template-columns: 1fr; row-gap: 16px; }
+  .usluga .usluga__kontakt br { display: inline; }
+}
+/* wersja 137 */
+
+/* ===== Podstrony usług: belka z wszystkimi specjalizacjami pod menu ===== */
+.usluga .menu a[aria-current]::before { opacity: 1; }
+.usluga__podmenu {
+  position: relative; z-index: 2;
+  margin: calc(176 * var(--u)) 0 0 calc(179 * var(--u)); width: calc(1370 * var(--u));
+  border-top: 1px solid rgba(42, 37, 32, .14); border-bottom: 1px solid rgba(42, 37, 32, .14);
+}
+.usluga__podmenu ul {
+  list-style: none; margin: 0; padding: calc(12 * var(--u)) 0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(8 * var(--u)) calc(14 * var(--u));
+}
+.usluga__podmenu a {
+  display: inline-block; position: relative;
+  font-family: var(--bezszeryf); font-size: max(12px, calc(15 * var(--f))); line-height: 1.3; letter-spacing: .01em;
+  color: var(--tekst); text-decoration: none; white-space: nowrap;
+  padding: calc(5 * var(--f)) calc(12 * var(--f));
+  border: 1px solid transparent; border-radius: 999px;
+  transition: border-color .25s ease;
+}
+.usluga__podmenu a:first-child { margin-left: calc(-12 * var(--f)); }
+.usluga__podmenu li:first-child a { margin-left: calc(-12 * var(--f)); }
+.usluga__podmenu li:last-child a { margin-right: calc(-12 * var(--f)); }
+.usluga__podmenu a:hover, .usluga__podmenu a:focus-visible, .usluga__podmenu a[aria-current] { border-color: #fff; outline: none; }
+.usluga__podmenu a[aria-current] { box-shadow: 0 0 0 1px #fff inset; }
+.usluga__uklad { padding-top: calc(56 * var(--u)); }   /* odstęp linia–tytuł = tytuł–wstęp */
+.usluga__zdjecie { aspect-ratio: 675 / 582; }
+@media (max-width: 1099px) {
+  .usluga__podmenu { margin: 222px 0 0; width: 100%; }
+  .usluga__podmenu ul {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 6px;
+    padding: 8px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .usluga__podmenu ul::-webkit-scrollbar { display: none; }
+  .usluga__podmenu li:first-child a, .usluga__podmenu li:last-child a { margin: 0; }
+  .usluga__podmenu a { font-size: 14px; padding: 5px 12px; }
+  .usluga__uklad { padding-top: 28px; }
+  .usluga__zdjecie { aspect-ratio: 1; }
+}
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .usluga__podmenu ul { gap: 4px; }
+  .usluga__podmenu a { padding: 4px 9px; letter-spacing: 0; }
+  .usluga__podmenu li:first-child a { margin-left: -9px; }
+  .usluga__podmenu li:last-child a { margin-right: -9px; }
+}
+@media (min-width: 1100px) and (max-width: 1300px) {
+  .usluga__podmenu ul { justify-content: flex-start; column-gap: 10px; }
+}
+/* wersja 138 */
+
+/* ===== Podstrony usług: strzałki do sąsiednich specjalizacji (na marginesach strony) ===== */
+.usluga__strzalka {
+  display: flex; align-items: center; gap: 0;
+  height: 44px; padding: 2px; border-radius: 999px;
+  color: var(--tekst); text-decoration: none;
+  background: var(--tlo); box-shadow: 0 4px 20px rgba(0, 0, 0, .14);
+  transition: gap .45s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
+}
+.usluga__strzalka-kolo { display: grid; place-items: center; width: 40px; height: 40px; flex: none; }
+.usluga__strzalka-kolo svg { width: 16px; height: 16px; }
+.usluga__strzalka-nazwa {
+  max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
+  font-family: var(--bezszeryf); font-size: 15px; letter-spacing: .01em;
+  transition: max-width .45s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, padding .45s cubic-bezier(.4, 0, .2, 1);
+}
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  max-width: 240px; opacity: 1;
+}
+.usluga__strzalka--lewo:hover .usluga__strzalka-nazwa, .usluga__strzalka--lewo:focus-visible .usluga__strzalka-nazwa { padding-right: 16px; }
+.usluga__strzalka--prawo:hover .usluga__strzalka-nazwa, .usluga__strzalka--prawo:focus-visible .usluga__strzalka-nazwa { padding-left: 16px; }
+.usluga__strzalka:hover, .usluga__strzalka:focus-visible { text-decoration: none; }
+.usluga__strzalka:hover, .usluga__strzalka:focus-visible { box-shadow: 0 4px 20px rgba(0, 0, 0, .2), inset 0 0 0 1px #fff; outline: none; }
+
+@media (min-width: 1100px) {
+  .usluga__strzalki { display: contents; }
+  .usluga__strzalka { position: fixed; z-index: 5; top: 50vh; transform: translateY(-50%); }
+  .usluga__strzalka--lewo { left: calc(89.5 * var(--u) - 22px); }
+  .usluga__strzalka--prawo { right: calc(89.5 * var(--u) - 22px); }
+}
+@media (max-width: 1099px) {
+  .usluga__strzalki { order: 3; display: flex; justify-content: space-between; gap: 10px; margin-top: 40px; min-width: 0; width: 100%; }
+  .usluga__strzalka { min-width: 0; flex: 0 1 auto; max-width: calc(50% - 5px); }
+  .usluga__strzalka-nazwa { min-width: 0; max-width: none; opacity: 1; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+  .usluga__strzalka--lewo .usluga__strzalka-nazwa { padding-right: 14px; }
+  .usluga__strzalka--prawo .usluga__strzalka-nazwa { padding-left: 14px; }
+}
+/* wersja 139 */
+
+/* podstrony usług: odstęp tekst–zdjęcie = odstęp nad i pod tytułem (56); długie tytuły łamią się */
+.usluga__uklad { grid-template-columns: calc(639 * var(--u)) calc(675 * var(--u)); column-gap: calc(56 * var(--u)); }
+.usluga__tytul { white-space: normal; text-wrap: balance; }
+.usluga .tekst { max-width: none; }
+
+/* strzałki boczne: białe kółko pod strzałką */
+.usluga__strzalka-kolo { background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+/* rozwijanie: belka z długim, łagodnym zatrzymaniem (jak przybliżanie mapy, 2 s),
+   nazwa wchodzi ease-in-out przez 1 s, startuje 1 s po belce – animacje się zazębiają */
+.usluga__strzalka-nazwa {
+  transform: translateX(var(--wejscie, 0));
+  transition: max-width .6s ease, padding .6s ease, opacity .25s ease, transform .25s ease;
+}
+.usluga__strzalka--lewo .usluga__strzalka-nazwa { --wejscie: -8px; }
+.usluga__strzalka--prawo .usluga__strzalka-nazwa { --wejscie: 8px; }
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  transform: none;
+  transition:
+    max-width 2s cubic-bezier(.3, .05, .05, 1),
+    padding 2s cubic-bezier(.3, .05, .05, 1),
+    opacity 1s ease-in-out 1s,
+    transform 1s ease-in-out 1s;
+}
+@media (max-width: 1099px) { .usluga__strzalka-nazwa { transform: none; } }
+/* wersja 140 */
+/* strzałki boczne: biała belka, nazwa nieruchoma (tylko przezroczystość, od 0,5 s),
+   belka rozwija się dokładnie do szerokości nazwy (--szer z JS) – płynne hamowanie bez ucięcia */
+.usluga__strzalka { background: #fff; }
+.usluga__strzalka-kolo { box-shadow: none; }
+.usluga__strzalka-nazwa, .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa { transform: none; }
+.usluga__strzalka-nazwa { --szer: 240px; transition: max-width .6s cubic-bezier(.4, 0, .2, 1), padding .6s cubic-bezier(.4, 0, .2, 1), opacity .2s ease; }
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  max-width: var(--szer);
+  transition:
+    max-width 1.05s cubic-bezier(.33, 0, .15, 1),
+    padding 1.05s cubic-bezier(.33, 0, .15, 1),
+    opacity 1s ease-in-out .5s;
+}
+/* prawa strzałka rośnie w lewo – nazwa przyklejona do kółka, więc stoi w miejscu */
+.usluga__strzalka--prawo .usluga__strzalka-nazwa { display: flex; justify-content: flex-end; }
+@media (max-width: 1099px) { .usluga__strzalka { background: #fff; } .usluga__strzalka-nazwa { max-width: none !important; } .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: block; } }
+/* wersja 141 */
+
+/* ===== Podstrony usług: druga belka (specjalizacje) pod paskiem menu przy przewijaniu =====
+   pasek menu rzuca cień na drugą belkę, a druga belka – na stronę pod spodem */
+.usluga__podmenu--pasek {
+  position: fixed; z-index: 99; top: max(84px, calc(96 * var(--f)));
+  left: 0; width: 100%; margin: 0;
+  border: 0;
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+  transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1);
+}
+.usluga__podmenu--pasek ul { width: calc(1370 * var(--u)); margin: 0 auto; }
+.usluga__podmenu--ukryte { transform: translateY(calc(-100% - max(84px, calc(96 * var(--f))) - 60px)); }
+@media (max-width: 1099px) {
+  .usluga__podmenu--pasek { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14); transition: opacity .5s ease; }
+  .usluga__podmenu--pasek ul { width: auto; }
+  .usluga__podmenu--ukryte { transform: none; opacity: 0; pointer-events: none; }
+}
+/* wersja 142 */
+/* wersja 143 */
+/* druga belka: linie (jak w zwykłej belce) i płynne odpinanie – cienie gasną, linie się pojawiają */
+.usluga__podmenu--pasek ul {
+  border-top: 1px solid transparent; border-bottom: 1px solid transparent;
+  transition: border-color .45s ease;
+}
+.usluga__podmenu--pasek { transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1), background-color .45s ease, box-shadow .45s ease, -webkit-backdrop-filter .45s ease, backdrop-filter .45s ease; }
+.usluga__podmenu--pasek.usluga__podmenu--odpina,
+.usluga__podmenu--pasek.usluga__podmenu--linie {
+  background-color: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.usluga__podmenu--odpina ul, .usluga__podmenu--linie ul { border-color: rgba(42, 37, 32, .14); }
+.usluga__podmenu--pasek.bez-przejscia, .usluga__podmenu--pasek.bez-przejscia ul { transition: none !important; }
+@media (max-width: 1099px) {
+  .usluga__podmenu--pasek { transition: opacity .5s ease, background-color .45s ease, box-shadow .45s ease; }
+  .usluga__podmenu--pasek.usluga__podmenu--odpina { opacity: 1; }
+}
+/* wersja 144 */
+/* druga belka: specjalizacje dokładnie w tym samym miejscu co w zwykłej belce (bez przesunięcia o pół paska przewijania) */
+.usluga__podmenu--pasek ul { margin: 0 0 0 calc(179 * var(--u)); }
+@media (max-width: 1099px) { .usluga__podmenu--pasek ul { margin: 0; } }
+/* wersja 144 */
+/* podstrony usług: bez „gumowego” przewijania ponad górę strony (treść nie odjeżdża spod belek) */
+html:has(body.usluga) { overscroll-behavior-y: none; }
+body.usluga { overscroll-behavior-y: none; }
+.usluga__podmenu--pasek.usluga__podmenu--odpina { transition: transform .45s cubic-bezier(.33, 0, .2, 1), background-color .45s ease, box-shadow .45s ease, -webkit-backdrop-filter .45s ease, backdrop-filter .45s ease; }
+/* wersja 145 */
+/* podstrony usług: tło paska gasnące w miejscu przy powrocie na górę i znikające małe znaki */
+.zj-tlo-paska {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none;
+  background: rgba(238, 231, 220, 0.72);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 calc(4 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.14);
+}
+.zj-sygnet { position: fixed; z-index: 101; margin: 0; display: block; pointer-events: none; transform-origin: 50% 50%; }
+/* wersja 146 */
