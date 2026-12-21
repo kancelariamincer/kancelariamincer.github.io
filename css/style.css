@@ -3775,3 +3775,14 @@ p, h1, h2, h3, h4, li, time, label, address, figcaption, blockquote, .linia, .te
 input, textarea, [contenteditable="true"] { cursor: text; }
 a[href], button:not([disabled]), [role="button"], summary, select, label[for], .kafel__przycisk.kafel__przycisk, .karta__link.karta__link, .zgody-otworz.zgody-otworz { cursor: pointer; }
 /* wersja 151 */
+/* przejście blog ↔ strona główna: strony stykają się bez szpary (poprawka o szerokość paska przewijania) */
+@keyframes vt-w-lewo { to { transform: translateX(calc(-100% + var(--sb, 0px))); } }
+@keyframes vt-z-prawej { from { transform: translateX(calc(100% - var(--sb, 0px))); } }
+@keyframes vt-w-prawo { to { transform: translateX(calc(100% - var(--sb, 0px))); } }
+@keyframes vt-z-lewej { from { transform: translateX(calc(-100% + var(--sb, 0px))); } }
+/* wersja 153 */
+/* strona główna → blog: wjeżdżający blog ma po prawej pas tła pod paskiem przewijania – przycięty,
+   a blog nachodzi o 3 px na wyjeżdżającą stronę, żeby nie było widać nawet cienkiej linii */
+html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-path: inset(0 var(--sb, 0px) 0 0); }
+@keyframes vt-z-lewej { from { transform: translateX(calc(-100% + var(--sb, 0px) + 3px)); } }
+/* wersja 154 */

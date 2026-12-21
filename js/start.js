@@ -26,7 +26,14 @@
     document.documentElement.classList.add("anim-menu");
 
   // przejścia między stronami (View Transitions): tylko blog → kancelaria = przesunięcie w lewo
+  // szerokość paska przewijania – zdjęcia stron w przejściu są o nią węższe, bez tej poprawki
+  // między wyjeżdżającą a wjeżdżającą stroną widać wąski pasek tła
+  var ustawPasek = function () {
+    try { document.documentElement.style.setProperty("--sb", Math.max(0, window.innerWidth - document.documentElement.clientWidth) + "px"); } catch (x) {}
+  };
+  document.addEventListener("DOMContentLoaded", ustawPasek);
   window.addEventListener("pagereveal", function (e) {
+    ustawPasek();
     if (!e.viewTransition) return;
     ["ready", "finished", "updateCallbackDone"].forEach(function (k) { var o = e.viewTransition[k]; if (o && o.catch) o.catch(function () {}); });
     var od = "";

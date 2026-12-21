@@ -1,4 +1,4 @@
-/* wersja 150 */
+/* wersja 152 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -235,7 +235,8 @@
       }
       if (!zHistorii) history.pushState({ usluga: cel.pathname }, "", cel.pathname);
       const wstaw = document.importNode(nowyMain, true);
-      const bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // przesunięcie jak przy przejściu strona główna ↔ blog (tam też bez względu na ustawienie „ogranicz ruch”)
+      const bezRuchu = typeof wstaw.animate !== "function";
       if (bezRuchu) { staryMain.replaceWith(wstaw); przejdz.trwa = false; return; }
       // przesunięcie: stara treść wyjeżdża, nowa wjeżdża z drugiej strony
       const y = window.scrollY;

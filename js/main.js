@@ -1,4 +1,4 @@
-/* wersja 133 */
+/* wersja 155 */
 /* =========================================================
    Kancelaria Adwokacka – skrypty strony
    1. Dane kontaktowe i gradient przy przewijaniu
@@ -446,12 +446,19 @@
   }
 
   // jeśli okienko wystaje poza ekran – delikatnie przewijamy stronę
+  // wysokość paska menu (przy przewijaniu w górę wysuwa się i mógłby zasłonić górę okienka)
+  function wysokoscPaska() {
+    const n = document.querySelector(".naglowek");
+    if (n && n.classList.contains("naglowek--pasek")) return n.offsetHeight;
+    const u = window.innerWidth / 1728;
+    return Math.max(84, 96 * u);
+  }
   function pokazCaleOkienko(opis) {
     if (getComputedStyle(opis).position === "fixed") return;   // telefon: okienko na środku ekranu
     const r = opis.getBoundingClientRect();
-    const vh = window.innerHeight, m = 24;
+    const vh = window.innerHeight, m = 24, gora = wysokoscPaska() + 20;
     let dy = 0;
-    if (r.height > vh - 2 * m || r.top < m) dy = r.top - m;
+    if (r.height > vh - gora - m || r.top < gora) dy = r.top - gora;
     else if (r.bottom > vh - m) dy = r.bottom - (vh - m);
     if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: malyRuch.matches ? "auto" : "smooth" });
   }
@@ -741,7 +748,14 @@
     const gora = kafle[0].getBoundingClientRect().top, dol = kafle[kafle.length - 1].getBoundingClientRect().bottom;
     const g = { top: gora, height: dol - gora };
     const maks = document.documentElement.scrollHeight - window.innerHeight;
-    const cel = Math.max(0, Math.min(maks, Math.round(window.scrollY + g.top + g.height / 2 - window.innerHeight / 2)));
+    // okienko wystaje nad i pod kafle (770 × 770 przy kaflach 540 wysokości) – mieści się w części ekranu
+    // pod paskiem menu, żeby pasek nigdy nie zasłonił „×” i „pokaż więcej”
+    const u = kafle[0].querySelector(".kafel__przycisk").offsetWidth / 258 || 1;
+    const okno = { top: g.top - (770 * u - g.height) / 2, height: 770 * u };
+    const pasek = wysokoscPaska(), m = 20;
+    const wolne = window.innerHeight - pasek - 2 * m;
+    const doGory = okno.height <= wolne ? pasek + m + (wolne - okno.height) / 2 : pasek + m;
+    const cel = Math.max(0, Math.min(maks, Math.round(window.scrollY + okno.top - doGory)));
     if (Math.abs(cel - window.scrollY) < 2) { gotowe(); return; }
     const nr = ++czekaNaPrzewiniecie;
     window.scrollTo({ top: cel, behavior: malyRuch.matches ? "auto" : "smooth" });
