@@ -1,4 +1,4 @@
-/* wersja 152 */
+/* wersja 158 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -17,11 +17,18 @@
     n.style.setProperty("--szer", Math.ceil(r.getBoundingClientRect().width) + 16 + "px");   /* + odstęp od kółka */
   });
   zmierzNazwy();
-  // belka specjalizacji na telefonie: przewiń tak, żeby bieżąca była widoczna
-  const pm = document.querySelector(".usluga__podmenu ul"), biez = pm && pm.querySelector("[aria-current]");
-  if (pm && biez && pm.scrollWidth > pm.clientWidth) {
-    pm.scrollLeft = Math.max(0, biez.parentElement.offsetLeft - (pm.clientWidth - biez.offsetWidth) / 2);
-  }
+  // belka specjalizacji na telefonie: przewinięta tak, żeby bieżąca była na środku (także po zmianie usługi)
+  let blokadaLustra = 0;
+  const wysrodkujBelki = (plynnie) => {
+    blokadaLustra = performance.now() + 900;   // obie belki przewijają się same – bez wzajemnego kopiowania
+    document.querySelectorAll(".usluga__podmenu ul").forEach((ul) => {
+      const b = ul.querySelector("[aria-current]");
+      if (!b || ul.scrollWidth <= ul.clientWidth) return;
+      const cel = Math.max(0, b.parentElement.offsetLeft - (ul.clientWidth - b.parentElement.offsetWidth) / 2);
+      ul.scrollTo({ left: cel, behavior: plynnie ? "smooth" : "auto" });
+    });
+  };
+  wysrodkujBelki(false);
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
   window.addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
@@ -46,6 +53,11 @@
     druga.setAttribute("aria-hidden", "true"); druga.inert = true;
     document.body.appendChild(druga);
     const ul2 = druga.querySelector("ul"), b2 = ul2 && ul2.querySelector("[aria-current]");
+    const ul1 = podmenu.querySelector("ul");
+    // obie belki zawsze przewinięte tak samo – przy zamianie jednej w drugą nic nie przeskakuje
+    let sync = false;
+    const lustro = (z, na) => z.addEventListener("scroll", () => { if (sync || performance.now() < blokadaLustra) return; sync = true; na.scrollLeft = z.scrollLeft; requestAnimationFrame(() => { sync = false; }); }, { passive: true });
+    if (ul1 && ul2) { ul2.scrollLeft = ul1.scrollLeft; lustro(ul1, ul2); lustro(ul2, ul1); }
     let przyklejona = false, odpinanie = 0;
     const reflow = () => void druga.offsetWidth;
     const pokazDostepnosc = (tak) => { druga.inert = !tak; if (tak) druga.removeAttribute("aria-hidden"); else druga.setAttribute("aria-hidden", "true"); };
@@ -82,10 +94,7 @@
           druga.classList.remove("usluga__podmenu--ukryte");
         }
         pokazDostepnosc(true);
-        if (b2 && ul2.scrollWidth > ul2.clientWidth && !druga.dataset.przewiniete) {
-          ul2.scrollLeft = Math.max(0, b2.parentElement.offsetLeft - (ul2.clientWidth - b2.offsetWidth) / 2);
-          druga.dataset.przewiniete = "1";
-        }
+        if (ul1 && ul2) ul2.scrollLeft = ul1.scrollLeft;
       } else if (widacPasek || (przyklejona && !pasek && gora > -podmenu.offsetHeight)) {
         // odpięcie: przyklejona belka „dokuje” w miejscu zwykłej belki – zjeżdża do niej (gdy pasek
         // znika przy szybkim powrocie na górę), cienie gasną, linie się pojawiają (0,45 s)
@@ -98,6 +107,7 @@
         reflow(); druga.classList.remove("bez-przejscia");
         druga.classList.add("usluga__podmenu--odpina");
         druga.style.transform = "";
+        if (ul1 && ul2) ul1.scrollLeft = ul2.scrollLeft;
         podmenu.style.visibility = "hidden";
         pokazDostepnosc(false);
         odpinanie = setTimeout(zakonczOdpinanie, 470);
@@ -223,6 +233,7 @@
       document.querySelectorAll(".usluga__podmenu a").forEach((a) => {
         if (new URL(a.href).pathname === cel.pathname) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       });
+      wysrodkujBelki(true);
       // strzałki boczne
       const stareStrzalki = document.querySelector(".usluga__strzalki");
       if (stareStrzalki && noweStrzalki) {
