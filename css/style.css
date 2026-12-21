@@ -3807,3 +3807,58 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
    do dołu po 11 px, z boków nieco więcej (13 px do liter), bo zaokrąglone końce optycznie zjadają miejsce */
 .kafle .opis > .opis__wiecej, .mapa__etykieta { padding: 10px 14px 8px; line-height: 1; }
 /* wersja 159 */
+
+/* Okrągłe przyciski (× w okienku i we wpisie bloga, strzałka na kaflu, numery stron bloga):
+   białe kółko; po najechaniu kółko równomiernie rośnie o 3 px (0,5 s tam i z powrotem, ease-in-out) */
+.kafle .opis__zamknij {
+  background:
+    linear-gradient(45deg,  transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    #fff;
+}
+.kafle .kafel__strzalka {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3.2 4.2 17.6 15.6' fill='none' stroke='%2326231f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center / 9px auto no-repeat,
+    #fff;
+}
+.wpis__zamknij::before {
+  background:
+    linear-gradient(45deg,  transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), var(--tekst) calc(50% - 0.75px), var(--tekst) calc(50% + 0.75px), transparent calc(50% + 0.75px)) center / 8px 8px no-repeat,
+    #fff;
+}
+.kafle .opis__zamknij, .kafle .kafel__strzalka, .wpis__zamknij::before {
+  box-shadow: 0 0 0 0 #fff, 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: box-shadow .5s ease-in-out;
+}
+.kafle .opis__zamknij:hover, .kafle .opis__zamknij:focus-visible, .kafle .kafel__strzalka:hover,
+.wpis__zamknij:hover::before, .wpis__zamknij:focus-visible::before {
+  box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(0, 0, 0, 0.12);
+  opacity: 1;
+}
+.kafle .opis__zamknij:hover, .wpis__zamknij:hover { opacity: 1; }
+.blog-strony button { box-shadow: 0 0 0 0 var(--tlo), 0 1px 4px rgba(0, 0, 0, 0.12); transition: box-shadow .5s ease-in-out; }
+.blog-strony button:hover, .blog-strony button:focus-visible { background: var(--tlo); box-shadow: 0 0 0 3px var(--tlo), 0 1px 4px rgba(0, 0, 0, 0.12); }
+/* wersja 160 */
+/* strzałka na kaflu reaguje na kursor (kliknięcie dalej otwiera okienko); × w okienku – przejście cienia nie nadpisywane */
+.kafle .kafel .kafel__strzalka { pointer-events: auto; }
+.kafle .kafel .kafel__strzalka, .kafle .kafel.kafel--powiekszony .kafel__strzalka,
+.kafle .kafel.kafel--kliknieto .kafel__strzalka, .kafle .kafel.kafel--otwarty .kafel__strzalka { transition: opacity .35s ease-in-out, box-shadow .5s ease-in-out; }
+.kafle .opis > .opis__zamknij { transition: opacity .25s ease .28s, box-shadow .5s ease-in-out; }
+.kafle .opis.morf-zamyk > .opis__zamknij { transition: opacity .15s ease, box-shadow .5s ease-in-out; }
+/* wersja 160 */
+/* „Pokaż więcej”: białe tło także po najechaniu; pastylka rośnie równomiernie o 3 px (0,5 s ease-in-out) */
+.kafle .opis > .opis__wiecej { box-shadow: 0 0 0 0 #fff, 0 1px 4px rgba(0, 0, 0, 0.12); transition: opacity .25s ease .28s, box-shadow .5s ease-in-out; }
+.kafle .opis.morf-zamyk > .opis__wiecej { transition: opacity .15s ease, box-shadow .5s ease-in-out; }
+.kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible {
+  background: #fff; opacity: 1; box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(0, 0, 0, 0.12); transition-delay: 0s;
+}
+/* wersja 161 */
+/* powiększanie przycisków po najechaniu: 0,3 s (tam i z powrotem) */
+.kafle .opis__zamknij, .wpis__zamknij::before, .blog-strony button { transition: box-shadow .3s ease-in-out; }
+.kafle .kafel .kafel__strzalka, .kafle .kafel.kafel--powiekszony .kafel__strzalka,
+.kafle .kafel.kafel--kliknieto .kafel__strzalka, .kafle .kafel.kafel--otwarty .kafel__strzalka { transition: opacity .35s ease-in-out, box-shadow .3s ease-in-out; }
+.kafle .opis > .opis__zamknij, .kafle .opis > .opis__wiecej { transition: opacity .25s ease .28s, box-shadow .3s ease-in-out; }
+.kafle .opis.morf-zamyk > .opis__zamknij, .kafle .opis.morf-zamyk > .opis__wiecej { transition: opacity .15s ease, box-shadow .3s ease-in-out; }
+.kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible { transition-delay: 0s; }
+/* wersja 162 */
