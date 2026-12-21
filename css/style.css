@@ -3683,9 +3683,9 @@ body.usluga .blog-stopka { text-shadow: none; }
 .usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
   max-width: var(--szer);
   transition:
-    max-width 1.05s cubic-bezier(.33, 0, .15, 1),
-    padding 1.05s cubic-bezier(.33, 0, .15, 1),
-    opacity 1s ease-in-out .5s;
+    max-width .79s cubic-bezier(.33, 0, .15, 1),
+    padding .79s cubic-bezier(.33, 0, .15, 1),
+    opacity 1s ease-in-out 0s;
 }
 /* prawa strzałka rośnie w lewo – nazwa przyklejona do kółka, więc stoi w miejscu */
 .usluga__strzalka--prawo .usluga__strzalka-nazwa { display: flex; justify-content: flex-end; }
@@ -3748,3 +3748,30 @@ body.usluga { overscroll-behavior-y: none; }
 }
 .zj-sygnet { position: fixed; z-index: 101; margin: 0; display: block; pointer-events: none; transform-origin: 50% 50%; }
 /* wersja 146 */
+/* strzałki boczne poza <main> – nad gradientem i danymi kontaktowymi w rogu */
+@media (min-width: 1100px) { .usluga__strzalki { display: contents; } .usluga__strzalka { z-index: 150; } }
+@media (max-width: 1099px) {
+  .usluga__uklad { padding-bottom: 0; }
+  .usluga__strzalki { margin: 40px 20px 150px; width: auto; }
+}
+/* pasek menu: cień gaśnie razem z cieniem drugiej belki, gdy ta wraca na swoje miejsce */
+.usluga .naglowek--pasek { transition: transform .35s cubic-bezier(0.33, 0, 0.2, 1), box-shadow .45s ease; }
+.usluga .naglowek--pasek.naglowek--bez-cienia { box-shadow: none; }
+@media (max-width: 1099px) { .usluga .naglowek--pasek { transition: opacity .5s ease, box-shadow .45s ease; } }
+/* wersja 147 */
+/* wersja 148 */
+/* belka specjalizacji: obwódka bieżącej (i po najechaniu) gaśnie i zapala się łagodnie (ease-in-out) */
+.usluga__podmenu a, .usluga__podmenu a:hover, .usluga__podmenu a:focus-visible, .usluga__podmenu a[aria-current] { border-color: transparent; box-shadow: none; }
+.usluga__podmenu a::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #fff; opacity: 0; transition: opacity .5s ease-in-out;
+}
+.usluga__podmenu a:hover::before, .usluga__podmenu a:focus-visible::before { opacity: 1; }
+.usluga__podmenu a[aria-current]::before { box-shadow: inset 0 0 0 2px #fff; opacity: 1; }
+/* wersja 150 */
+/* klasyczny kursor systemowy na całej stronie (bez punktu i znaku §) */
+html { cursor: auto; }
+p, h1, h2, h3, h4, li, time, label, address, figcaption, blockquote, .linia, .tekst { cursor: auto; }
+input, textarea, [contenteditable="true"] { cursor: text; }
+a[href], button:not([disabled]), [role="button"], summary, select, label[for], .kafel__przycisk.kafel__przycisk, .karta__link.karta__link, .zgody-otworz.zgody-otworz { cursor: pointer; }
+/* wersja 151 */
