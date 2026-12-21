@@ -1,4 +1,4 @@
-/* wersja 158 */
+/* wersja 167 */
 /* Podstrony usług: pasek menu przy przewijaniu – jak na stronie głównej i na blogu
    (przewinięcie w górę pokazuje menu, więc zawsze można wrócić na stronę główną). */
 (function () {
@@ -30,15 +30,22 @@
   };
   wysrodkujBelki(false);
   // przejścia między stronami: na podstronie bez animacji (bez błędów odrzuconych obietnic)
+  // przejścia między stronami (View Transitions): ze strony usługi na każdą inną stronę – pasek menu
+  // zostaje w miejscu (tylko przechodzi w postać nowej strony), a treść razem z belką specjalizacji
+  // odjeżdża w górę pod pasek i wciąga za sobą treść nowej strony. Na stronę usługi – bez animacji.
+  const uslugaRe = /^\/(en\/)?(mediacje-i-ugody|prawo-spadkowe|odszkodowania|obsluga-przedsiebiorcow|prawo-karne|prawo-rodzinne|prawo-pracy|prawo-rzeczowe|odzyskiwanie-dlugow|mediation|inheritance-law|personal-injury|business-law|criminal-law|family-law|employment-law|property-law|debt-recovery)\/?$/;
+  const naUsluge = (u) => { try { const x = new URL(u, location.href); return x.origin !== location.origin || uslugaRe.test(x.pathname); } catch (e) { return true; } };
+  let ostatniKlik = "";
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) ostatniKlik = a.href; }, true);
+  const cichoVT = (vt) => ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = vt[k]; if (o && o.catch) o.catch(() => {}); });
   window.addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
-    ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
-    e.viewTransition.skipTransition();
-  });
-  window.addEventListener("pagereveal", (e) => {
-    if (!e.viewTransition) return;
-    ["ready", "finished", "updateCallbackDone"].forEach((k) => { const o = e.viewTransition[k]; if (o && o.catch) o.catch(() => {}); });
-    e.viewTransition.skipTransition();
+    cichoVT(e.viewTransition);
+    let cel = "";
+    try { cel = e.activation && e.activation.entry ? e.activation.entry.url : ""; } catch (x) {}
+    cel = cel || ostatniKlik;
+    if (cel && naUsluge(cel)) { e.viewTransition.skipTransition(); return; }
+    e.viewTransition.types.add("z-uslugi");
   });
   /* ---------- 0. Druga belka (specjalizacje) ----------
      Przy przewijaniu w górę wysuwa się razem z paskiem menu, przyklejona pod nim.
@@ -258,10 +265,13 @@
       staryMain.after(wstaw);
       window.scrollTo(0, y);
       const czas = { duration: 800, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both" };
-      const a1 = staryMain.animate([{ transform: "none" }, { transform: `translateX(${-100 * kierunek}%)` }], czas);
-      const a2 = wstaw.animate([{ transform: `translateX(${100 * kierunek}%)` }, { transform: "none" }], czas);
+      // dystans: cała szerokość okna + zapas na cień zdjęcia, żeby treść w pełni chowała się za krawędzią
+      const d = window.innerWidth + 60;
+      const a1 = staryMain.animate([{ transform: "none" }, { transform: `translateX(${-d * kierunek}px)` }], czas);
+      const a2 = wstaw.animate([{ transform: `translateX(${d * kierunek}px)` }, { transform: "none" }], czas);
       Promise.all([a1.finished, a2.finished]).catch(() => {}).then(() => {
         staryMain.remove(); a2.cancel(); korzen.style.overflowX = "";
+        aktualizujUkrycieKontaktu();
         przejdz.trwa = false;
         try { if (window.gtag) window.gtag("event", "page_view", { page_location: location.href, page_title: document.title }); } catch (e) {}
       });
@@ -293,9 +303,218 @@
   history.replaceState({ usluga: location.pathname }, "", location.href);
   var poprzednia = location.pathname;
   window.addEventListener("popstate", () => {
+    if (/^\/en\//.test(location.pathname) !== (document.documentElement.lang === "en")) { zmienJezyk(location.href, true); return; }
     const k = kolejnosc(), sc = location.pathname;
     const kier = k.indexOf(sc) >= k.indexOf(poprzednia) ? 1 : -1;
     if (przejdz.trwa) { location.reload(); return; }
     przejdz(sc, kier, true);
   });
+
+  /* ---------- 6. Zmiana języka bez przeładowania (jak na stronie głównej i na blogu) ----------
+     Teksty gasną falą litera po literze, a nowe zapalają się za nią (nakładka 3 liter).
+     Belka specjalizacji jest jedną linijką: fala biegnie przez wszystkie nazwy po kolei. */
+  const ATR = ["href", "src", "alt", "title", "aria-label", "lang", "hreflang", "aria-current", "data-tekst", "rel"];
+  const KONT = [".naglowek", ".usluga__podmenu:not(.usluga__podmenu--pasek)", "main.usluga__uklad", ".usluga__strzalki", ".kontakt", ".blog-stopka", "#zgody"];
+  const pomin = (x) => x.matches(".zj-stary, .zj-nowy, .zj-tlo-paska, .zj-sygnet") || !!x.closest(".zj-stary, .zj-nowy");
+  const sygn = (el) => [el, ...el.querySelectorAll("*")].filter((x) => !pomin(x)).map((x) => x.tagName).join("|");
+  const elementy = (el) => [el, ...el.querySelectorAll("*")].filter((x) => !pomin(x));
+  const wlasnyTekst = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  // bloki tekstu: element z własnym tekstem albo najbliższy blokowy przodek elementu w linii
+  function blokiTekstu(kont) {
+    const lista = [];
+    elementy(kont).forEach((x) => {
+      if (!wlasnyTekst(x)) return;
+      let b = x;
+      while (b !== kont && getComputedStyle(b).display === "inline") b = b.parentElement;
+      if (!lista.includes(b)) lista.push(b);
+    });
+    return lista.filter((b) => !lista.some((c) => c !== b && c.contains(b)));
+  }
+  function naLitery(el) {
+    const litery = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), wezly = [];
+    while (w.nextNode()) wezly.push(w.currentNode);
+    wezly.forEach((t) => {
+      const frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach((kaw) => {
+        if (!kaw) return;
+        if (/^\s+$/.test(kaw)) { frag.appendChild(document.createTextNode(kaw)); return; }
+        const sl = document.createElement("span"); sl.style.whiteSpace = "nowrap";
+        [...kaw].forEach((z) => { const l = document.createElement("span"); l.textContent = z; sl.appendChild(l); litery.push(l); });
+        frag.appendChild(sl);
+      });
+      t.replaceWith(frag);
+    });
+    return litery;
+  }
+  // przygotowuje blok: nowy tekst w miejscu, stary – nakładka w tym samym miejscu; zwraca litery obu
+  function przygotuj(el, nowyHTML) {
+    const st = getComputedStyle(el);
+    // pigułki i pozycje menu (w linii albo w rzędzie flex) zmieniają szerokość płynnie, w rytmie fali
+    const plynnaSzer = st.display.startsWith("inline") || /flex/.test(getComputedStyle(el.parentElement).display);
+    const w0 = plynnaSzer ? el.getBoundingClientRect().width : 0;
+    const stary = document.createElement("span");
+    stary.setAttribute("aria-hidden", "true");
+    stary.className = "zj-stary";
+    stary.innerHTML = el.innerHTML;
+    Object.assign(stary.style, { left: st.paddingLeft, top: st.paddingTop, right: st.paddingRight, textAlign: st.textAlign });
+    el.innerHTML = nowyHTML;
+    if (st.position === "static") el.classList.add("zj-wzgledny");
+    el.appendChild(stary);
+    const ls = naLitery(stary);
+    const nowy = document.createElement("span"); nowy.className = "zj-nowy";
+    // w kontenerze flex (pozycje menu) nowy tekst musi być jednym elementem – inaczej słowa
+    // stałyby się osobnymi elementami rzędu, bez spacji między nimi
+    if (/flex/.test(st.display)) nowy.style.display = "inline";
+    while (el.firstChild !== stary) nowy.appendChild(el.firstChild);
+    el.insertBefore(nowy, stary);
+    const wynik = { el, nowyHTML, ls, ln: naLitery(nowy) };
+    if (plynnaSzer) {
+      Object.assign(stary.style, { right: "auto", whiteSpace: "nowrap" });
+      el.style.whiteSpace = "nowrap";
+      wynik.w0 = w0; wynik.w1 = el.getBoundingClientRect().width;
+      el.style.boxSizing = "border-box"; el.style.width = w0 + "px";
+    }
+    return wynik;
+  }
+  // fala przez grupę bloków (jedna linijka) – 600 ms jak na blogu
+  function fala(grupa) {
+    const ls = grupa.flatMap((g) => g.ls), ln = grupa.flatMap((g) => g.ln);
+    const krok = (grupa.dlugo ? 1000 : 600) / (Math.max(ls.length, ln.length) + 9);
+    ls.forEach((l, i) => l.animate([{ opacity: 1 }, { opacity: 0 }], { duration: krok * 10, delay: i * krok, fill: "forwards" }));
+    ln.forEach((l, i) => l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: krok * 10, delay: (i + 7) * krok, fill: "backwards" }));
+    let poz = 0;
+    grupa.forEach((g) => {
+      if (g.w0 !== undefined) {
+        const n = Math.max(g.ls.length, g.ln.length);
+        g.el.animate([{ width: g.w0 + "px" }, { width: g.w1 + "px" }], { duration: (n + 9) * krok, delay: poz * krok, easing: "ease-in-out", fill: "forwards" });
+      }
+      poz += g.ls.length;
+    });
+    setTimeout(() => grupa.forEach((g) => {
+      g.el.innerHTML = g.nowyHTML; g.el.classList.remove("zj-wzgledny");
+      if (g.w0 !== undefined) { g.el.getAnimations().forEach((a) => a.cancel()); ["width", "boxSizing", "whiteSpace"].forEach((k) => { g.el.style[k] = ""; }); }
+    }),
+      krok * (Math.max(ls.length, ln.length) + 17) + 50);
+  }
+  const naEkranie = (el) => { if (!el.getClientRects().length) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight && getComputedStyle(el).visibility !== "hidden"; };
+  function kopiujAtr(a, b) {
+    const ea = elementy(a), eb = elementy(b);
+    ea.forEach((x, i) => { const y = eb[i]; if (!y) return; ATR.forEach((n) => { if (y.hasAttribute(n)) { if (x.getAttribute(n) !== y.getAttribute(n)) x.setAttribute(n, y.getAttribute(n)); } else if (x.hasAttribute(n)) x.removeAttribute(n); }); });
+  }
+  let zmianaJ = false;
+  async function zmienJezyk(url, zHistorii) {
+    if (zmianaJ || przejdz.trwa) return;
+    zmianaJ = true;
+    try {
+      const cel = new URL(url, location.href);
+      const dok = new DOMParser().parseFromString(await pobierz(cel.pathname), "text/html");
+      if (dok.documentElement.lang === document.documentElement.lang) { zmianaJ = false; return; }
+      const pary = KONT.map((sel) => [document.querySelector(sel), dok.querySelector(sel.replace(":not(.usluga__podmenu--pasek)", ""))]);
+      if (pary.some(([a, b]) => !a || !b)) throw new Error("brak");
+      // adres najpierw (względne ścieżki), potem dane dokumentu
+      if (!zHistorii) history.pushState({ usluga: cel.pathname }, "", cel.pathname);
+      poprzednia = cel.pathname;
+      document.documentElement.lang = dok.documentElement.lang;
+      document.title = dok.title;
+      ["meta[name=description]", "link[rel=canonical]", 'script[type="application/ld+json"]'].forEach((sel) => {
+        const a = document.querySelector(sel), b = dok.querySelector(sel); if (a && b) a.replaceWith(document.importNode(b, true));
+      });
+      ["og:title", "og:description", "og:url", "og:locale", "og:locale:alternate"].forEach((n) => {
+        const a = document.querySelector(`meta[property="${n}"]`), b = dok.querySelector(`meta[property="${n}"]`); if (a && b) a.setAttribute("content", b.getAttribute("content"));
+      });
+      document.body.dataset.usluga = dok.body.dataset.usluga || "";
+      const bezAnimacji = typeof document.body.animate !== "function";
+      const grupyFali = [];
+      let mainInny = null;
+      pary.forEach(([a, b], i) => {
+        if (sygn(a) !== sygn(b)) {
+          if (KONT[i] === "main.usluga__uklad") { mainInny = [a, b]; return; }
+          throw new Error("inna struktura " + KONT[i]);
+        }
+        const ba = blokiTekstu(a), bb = blokiTekstu(b);
+        // bloki muszą się zgadzać 1:1 – liczone po strukturze, więc po indeksie w drzewie
+        const ea = elementy(a), eb = elementy(b);
+        const zmiany = ba.map((x) => [x, eb[ea.indexOf(x)]]).filter(([x, y]) => y && x.innerHTML !== y.innerHTML);
+        kopiujAtr(a, b);
+        const jedenWiersz = KONT[i].startsWith(".usluga__podmenu");
+        const grupa = [];
+        zmiany.forEach(([x, y]) => {
+          if (bezAnimacji || !naEkranie(x) || x.matches(".usluga__strzalka-nazwa")) { x.innerHTML = y.innerHTML; return; }
+          const g = przygotuj(x, y.innerHTML);
+          if (jedenWiersz) grupa.push(g); else grupyFali.push([g]);
+        });
+        if (grupa.length) { grupa.dlugo = true; grupyFali.push(grupa); }   // cała belka – jak długi wiersz na stronie głównej (1 s)
+      });
+      // przyklejona kopia belki – te same nazwy (jedna linijka, jak belka pod nagłówkiem)
+      const pasek = document.querySelector(".usluga__podmenu--pasek"), wzorBelki = dok.querySelector(".usluga__podmenu");
+      if (pasek && wzorBelki) {
+        const la = [...pasek.querySelectorAll("a")], lb = [...wzorBelki.querySelectorAll("a")];
+        const grupa = [];
+        la.forEach((x, i) => {
+          const y = lb[i]; if (!y) return;
+          ["href", "aria-current"].forEach((n) => { if (y.hasAttribute(n)) x.setAttribute(n, y.getAttribute(n)); else x.removeAttribute(n); });
+          if (x.innerHTML === y.innerHTML) return;
+          if (bezAnimacji || !naEkranie(x)) x.innerHTML = y.innerHTML; else grupa.push(przygotuj(x, y.innerHTML));
+        });
+        if (grupa.length) { grupa.dlugo = true; grupyFali.push(grupa); }
+        const nav = wzorBelki.getAttribute("aria-label"); if (nav) pasek.setAttribute("aria-label", nav);
+      }
+      grupyFali.forEach(fala);
+      if (mainInny) {
+        // inny układ treści (np. inna liczba wpisów) – treść przenika się w całości
+        const [a, b] = mainInny, nowyM = document.importNode(b, true);
+        if (bezAnimacji) a.replaceWith(nowyM);
+        else { const z = a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+          z.onfinish = () => { a.replaceWith(nowyM); nowyM.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 }); }; }
+      }
+      zmierzNazwy();
+      wysrodkujBelki(false);
+      document.querySelectorAll(".rok").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+      setTimeout(() => { zmierzNazwy(); zmianaJ = false; aktualizujUkrycieKontaktu(); }, 1300);
+    } catch (e) {
+      location.href = url;                       // awaryjnie: zwykłe przejście
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest(".kontakt__jezyk a");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    a.blur();
+    if (a.hasAttribute("aria-current")) return;
+    zmienJezyk(a.href, false);
+  });
+
+  /* ---------- 7. Dane kontaktowe w rogu i gradient chowają się przed częścią „Kontakt”
+     (jak na stronie głównej przed sekcją kontaktu) ---------- */
+  const blokKontaktuU = document.querySelector(".kontakt--usluga"), gradientU = document.querySelector(".gradient-kontakt");
+  const ograniczU = (x) => Math.min(1, Math.max(0, x));
+  function aktualizujUkrycieKontaktu() {
+    if (!blokKontaktuU) return;
+    const kontaktTresc = document.querySelector("main.usluga__uklad:not([aria-hidden]) .usluga__kontakt");
+    const naglowekKontaktu = kontaktTresc && kontaktTresc.previousElementSibling;
+    if (!naglowekKontaktu || getComputedStyle(blokKontaktuU).position !== "fixed") {
+      blokKontaktuU.style.opacity = ""; blokKontaktuU.style.visibility = ""; if (gradientU) gradientU.style.opacity = ""; return;
+    }
+    // początek: gdy nagłówek „Kontakt” zbliża się do danych w rogu (a jeśli przy wczytaniu jest już
+    // niżej na ekranie – od razu od tego miejsca, żeby na górze strony dane były w pełni widoczne);
+    // koniec – zawsze osiągalny przy przewijaniu (także na krótkich stronach)
+    const vh = window.innerHeight, g = naglowekKontaktu.getBoundingClientRect().top;
+    const g0 = g + window.scrollY, maxY = document.documentElement.scrollHeight - vh;
+    const B = blokKontaktuU.getBoundingClientRect().top;
+    const minG = g0 - maxY + 10;
+    const start = Math.min(g0, B + 100);
+    const koniecK = Math.min(start - 80, Math.max(B - 150, minG));
+    const koniecG = Math.min(start - 80, Math.max(B - 150 - vh * 0.15, minG));
+    const k = ograniczU((g - koniecK) / Math.max(1, start - koniecK));      // dane gasną, zanim treść „Kontakt” do nich dojdzie
+    const gr = ograniczU((g - koniecG) / Math.max(1, start - koniecG));     // gradient – razem z nimi, nieco dłużej
+    blokKontaktuU.style.opacity = k.toFixed(3);
+    blokKontaktuU.style.visibility = k > 0.01 ? "visible" : "hidden";
+    if (gradientU) gradientU.style.opacity = gr.toFixed(3);
+  }
+  let ramkaU = 0;
+  const planujU = () => { if (!ramkaU) ramkaU = requestAnimationFrame(() => { ramkaU = 0; aktualizujUkrycieKontaktu(); }); };
+  window.addEventListener("scroll", planujU, { passive: true });
+  window.addEventListener("resize", planujU);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(planujU);
+  planujU();
 })();

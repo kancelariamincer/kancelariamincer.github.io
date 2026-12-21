@@ -1,4 +1,4 @@
-/* wersja 155 */
+/* wersja 167 */
 /* =========================================================
    Kancelaria Adwokacka – skrypty strony
    1. Dane kontaktowe i gradient przy przewijaniu
@@ -154,6 +154,7 @@
   function aktualizujPasek() {
     const y = window.scrollY;
     if (pasekWstrzymany) { ostatnieY = y; return; }
+    if (root.classList.contains("vt-z-uslugi")) { ostatnieY = y; return; }   // trwa przejście ze strony usługi – pasek stoi
     const pasek = naglowek.classList.contains("naglowek--pasek");
     if (!pasek) dolNaglowka = naglowek.offsetTop + naglowek.offsetHeight;  // naturalne położenie
     const prog = dolNaglowka + 40;                                        // nagłówek już poza ekranem
@@ -162,6 +163,10 @@
       naglowek.classList.add("bez-przejscia", "naglowek--pasek", "naglowek--ukryty");
       void naglowek.offsetWidth;
       naglowek.classList.remove("bez-przejscia");
+    } else if (pasek && y <= 2 && root.classList.contains("z-uslugi-morf") && window.zjMorfPaska) {
+      // po przejściu ze strony usługi: pasek nie odjeżdża – zmienia się w nagłówek w miejscu
+      root.classList.remove("z-uslugi-morf");
+      window.zjMorfPaska(naglowek);
     } else if (pasek && y <= 2) {
       // sama góra strony: pasek odjeżdża za górną krawędź (ease-out, cień gaśnie przed końcem),
       // potem pojawia się zwykły nagłówek, a logotypy rosną z 60% i wychodzą z przezroczystości
@@ -1325,4 +1330,53 @@
       document.getElementById(b.getAttribute("aria-controls")).classList.toggle("otwarte", otw);
     });
   });
+
+  /* =========================================================
+     Przejście z okienka usługi na stronę usługi („Pokaż więcej”) – View Transitions.
+     Tuż przed zdjęciem obrazu starej strony okienko dostaje nazwy warstw: tło (rozlewa się na całą
+     stronę), treść i przyciski (gasną), zdjęcie (osobny element – przesuwa się na miejsce zdjęcia
+     na stronie usługi). Animacje opisuje style.css (typ przejścia „z-popupu”).
+     ========================================================= */
+  let okienkoDoUslugi = null;
+  document.addEventListener("click", (e) => {
+    const w = e.target.closest && e.target.closest(".opis__wiecej");
+    if (!w || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) { okienkoDoUslugi = null; return; }
+    okienkoDoUslugi = w.closest(".opis");
+    try { sessionStorage.setItem("z-popupu", new URL(w.href, location.href).pathname); } catch (x) {}
+  }, true);
+  const sprzatnijOkienkoVT = () => {
+    document.querySelectorAll(".zj-vt-zdjecie").forEach((el) => el.remove());
+    document.querySelectorAll(".opis--vt").forEach((o) => {
+      o.classList.remove("opis--vt");
+      [o, ...o.querySelectorAll(".opis__tresc, .opis__wiecej, .opis__zamknij")].forEach((el) => { el.style.viewTransitionName = ""; });
+    });
+  };
+  window.addEventListener("pageswap", (e) => {
+    const o = okienkoDoUslugi;
+    okienkoDoUslugi = null;
+    if (!e.viewTransition || !o || !o.classList.contains("otwarty")) return;
+    // zdjęcie okienka (rysowane przez ::before i nakładkę ::after) – jako osobny element
+    const pb = getComputedStyle(o, "::before"), pa = getComputedStyle(o, "::after");
+    const nakladka = pa.backgroundImage.split(/,\s*(?=linear-gradient)/);
+    const rozmiaryA = pa.backgroundSize.split(/,\s*/), pozycjeA = pa.backgroundPosition.split(/,\s*/);
+    const z = document.createElement("span");
+    z.className = "zj-vt-zdjecie"; z.setAttribute("aria-hidden", "true");
+    Object.assign(z.style, {
+      backgroundImage: (nakladka[1] ? nakladka[1] + ", " : "") + pb.backgroundImage,
+      backgroundSize: (nakladka[1] ? (rozmiaryA[1] || "100% 100%") + ", " : "") + pb.backgroundSize,
+      backgroundPosition: (nakladka[1] ? (pozycjeA[1] || "0 0") + ", " : "") + pb.backgroundPosition,
+      backgroundRepeat: "no-repeat",
+      transform: pb.transform === "none" ? "" : pb.transform,
+      viewTransitionName: "vt-zdjecie",
+    });
+    o.appendChild(z);
+    o.classList.add("opis--vt");
+    o.style.viewTransitionName = "vt-opis";
+    const t = o.querySelector(".opis__tresc"), w = o.querySelector(".opis__wiecej"), x = o.querySelector(".opis__zamknij");
+    if (t) t.style.viewTransitionName = "vt-opis-tekst";
+    if (w) w.style.viewTransitionName = "vt-opis-wiecej";
+    if (x) x.style.viewTransitionName = "vt-opis-x";
+  });
+  // powrót przyciskiem „wstecz” (strona z pamięci podręcznej) – okienko bez nazw i dodatkowego zdjęcia
+  window.addEventListener("pageshow", sprzatnijOkienkoVT);
 })();

@@ -3862,3 +3862,87 @@ html:active-view-transition-type(do-bloga)::view-transition-new(root) { clip-pat
 .kafle .opis.morf-zamyk > .opis__zamknij, .kafle .opis.morf-zamyk > .opis__wiecej { transition: opacity .15s ease, box-shadow .3s ease-in-out; }
 .kafle .opis > .opis__wiecej:hover, .kafle .opis > .opis__wiecej:focus-visible { transition-delay: 0s; }
 /* wersja 162 */
+
+/* ===== Przejście ze strony usługi na każdą inną stronę =====
+   pasek menu zostaje w miejscu (osobna warstwa nad treścią, przechodzi tylko w postać nowej strony);
+   treść razem z belką specjalizacji odjeżdża w górę pod pasek i wciąga za sobą treść nowej strony */
+::view-transition-group(naglowek) { z-index: 3; }
+html:active-view-transition-type(z-uslugi)::view-transition-old(root) { animation: vt-w-gore .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+html:active-view-transition-type(z-uslugi)::view-transition-new(root) { animation: vt-z-dolu .8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes vt-w-gore { to { transform: translateY(-100%); } }
+@keyframes vt-z-dolu { from { transform: translateY(100%); } }
+
+/* strzałki boczne: nazwa pojawia się o 1/3 szybciej (0,67 s) */
+.usluga__strzalka:hover .usluga__strzalka-nazwa, .usluga__strzalka:focus-visible .usluga__strzalka-nazwa {
+  transition:
+    max-width .79s cubic-bezier(.33, 0, .15, 1),
+    padding .79s cubic-bezier(.33, 0, .15, 1),
+    opacity .67s ease-in-out 0s;
+}
+
+
+/* ===== Okienko usługi → strona usługi („Pokaż więcej”) =====
+   treść okienka gaśnie (0,3 s), tło okienka rozlewa się na całą stronę i przechodzi w kolor strony usług,
+   zdjęcie przesuwa się z okienka na swoje miejsce, a tekst strony usługi pojawia się od góry do dołu */
+.zj-vt-zdjecie {
+  position: absolute; inset: -1px; z-index: 0; pointer-events: none; border-radius: inherit;
+  background-color: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(220 * var(--u)), rgba(0,0,0,.15) calc(370 * var(--u)), transparent calc(450 * var(--u)));
+          mask-image: linear-gradient(to bottom, #000 calc(220 * var(--u)), rgba(0,0,0,.15) calc(370 * var(--u)), transparent calc(450 * var(--u)));
+}
+@media (max-width: 1099px) {
+  .zj-vt-zdjecie {
+    -webkit-mask-image: linear-gradient(to bottom, #000 28.6%, rgba(0,0,0,.15) 48%, transparent 58.4%);
+            mask-image: linear-gradient(to bottom, #000 28.6%, rgba(0,0,0,.15) 48%, transparent 58.4%);
+  }
+}
+.kafle .opis.opis--vt::before { background-image: none; }
+.kafle .opis.opis--vt::after { opacity: 0; }
+html:active-view-transition-type(z-popupu)::view-transition-old(root) { animation: none; }
+html:active-view-transition-type(z-popupu)::view-transition-new(root) { animation: vt-pozno 1s linear both; }
+html:active-view-transition-type(z-popupu)::view-transition-group(vt-opis) {
+  background-color: #F7F3EC; border-radius: 18px; overflow: hidden;
+  animation: vt-rozlej .5s cubic-bezier(0.4, 0, 0.2, 1) .1s both, vt-zgas .15s ease .58s forwards;
+}
+html:active-view-transition-type(z-popupu)::view-transition-old(vt-opis) { animation: none; opacity: 0; }
+html:active-view-transition-type(z-popupu)::view-transition-old(vt-opis-tekst),
+html:active-view-transition-type(z-popupu)::view-transition-old(vt-opis-wiecej),
+html:active-view-transition-type(z-popupu)::view-transition-old(vt-opis-x) { animation: vt-zgas .3s ease both; }
+html:active-view-transition-type(z-popupu)::view-transition-group(vt-zdjecie) {
+  z-index: 2; animation-duration: .9s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+html:active-view-transition-type(z-popupu)::view-transition-old(vt-zdjecie),
+html:active-view-transition-type(z-popupu)::view-transition-new(vt-zdjecie) {
+  height: 100%; object-fit: cover; animation-duration: .9s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes vt-rozlej { to { transform: none; width: 100vw; height: 100vh; border-radius: 0; background-color: #EEE7DC; } }
+@keyframes vt-zgas { to { opacity: 0; } }
+@keyframes vt-pozno { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
+/* pasek menu: stary (zwykle schowany przy kaflach) gaśnie, nowy wchodzi, gdy tło okienka zakryje już stronę */
+html:active-view-transition-type(z-popupu)::view-transition-group(naglowek) { animation-duration: .6s; }
+html:active-view-transition-type(z-popupu)::view-transition-old(naglowek) { animation: vt-zgas .25s ease both; }
+html:active-view-transition-type(z-popupu)::view-transition-new(naglowek) { animation: zj-wejscie-bloku .4s ease-in-out .35s both; }
+/* tekst strony usługi – od góry do dołu, zaraz po zgaśnięciu tekstu okienka */
+@keyframes zj-wejscie-bloku { from { opacity: 0; } }
+html.wejscie-z-popupu .usluga__podmenu:not(.usluga__podmenu--pasek),
+html.wejscie-z-popupu .usluga__tresc > *,
+html.wejscie-z-popupu .usluga__strzalki,
+html.wejscie-z-popupu .kontakt--usluga,
+html.wejscie-z-popupu .gradient-kontakt { animation: zj-wejscie-bloku .6s ease-in-out .45s both; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(1) { animation-delay: 0.5s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(2) { animation-delay: 0.58s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(3) { animation-delay: 0.66s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(4) { animation-delay: 0.74s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(5) { animation-delay: 0.82s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(6) { animation-delay: 0.9s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(7) { animation-delay: 0.98s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(8) { animation-delay: 1.06s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(9) { animation-delay: 1.14s; }
+html.wejscie-z-popupu .usluga__tresc > :nth-child(n+10) { animation-delay: 1.22s; }
+html.wejscie-z-popupu .usluga__strzalki, html.wejscie-z-popupu .kontakt--usluga, html.wejscie-z-popupu .gradient-kontakt { animation-delay: .8s; }
+/* przejście ze strony usługi: gradient z rozmyciem pod danymi kontaktowymi nie jedzie z treścią
+   (rozmycie w obrazie przejścia nie wygląda jak na żywej stronie – po przejściu błyskało);
+   wchodzi łagodnie po przejściu */
+html.vt-z-uslugi .gradient-kontakt { opacity: 0 !important; transition: none !important; }
+html.z-uslugi-morf .gradient-kontakt { transition: opacity .6s ease-in-out !important; }
+/* wersja 168 */

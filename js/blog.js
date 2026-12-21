@@ -1,4 +1,4 @@
-/* wersja 134 */
+/* wersja 166 */
 /* =========================================================
    Blog kancelarii
    1. Pasek menu przy przewijaniu (jak na stronie głównej)
@@ -17,12 +17,17 @@
   let ostatnieY = window.scrollY, dolNaglowka = 0;
   function aktualizujPasek() {
     const y = window.scrollY;
+    if (document.documentElement.classList.contains("vt-z-uslugi")) { ostatnieY = y; return; }   // trwa przejście ze strony usługi – pasek stoi
     const pasek = naglowek.classList.contains("naglowek--pasek");
     if (!pasek) dolNaglowka = naglowek.offsetTop + naglowek.offsetHeight;
     if (!pasek && y > dolNaglowka + 40) {
       naglowek.classList.add("bez-przejscia", "naglowek--pasek", "naglowek--ukryty");
       void naglowek.offsetWidth;
       naglowek.classList.remove("bez-przejscia");
+    } else if (pasek && y <= 2 && document.documentElement.classList.contains("z-uslugi-morf") && window.zjMorfPaska) {
+      // po przejściu ze strony usługi: pasek nie odjeżdża – zmienia się w nagłówek w miejscu
+      document.documentElement.classList.remove("z-uslugi-morf");
+      window.zjMorfPaska(naglowek);
     } else if (pasek && y <= 2) {
       // jak na stronie kancelarii: na samej górze pasek odjeżdża (1 s, cień gaśnie przed końcem),
       // a w tej samej chwili wraca zwykły nagłówek – logotypy rosną z 60%, przyciski wychodzą z przezroczystości
